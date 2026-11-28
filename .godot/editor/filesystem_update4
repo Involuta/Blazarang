@@ -39,3 +39,4 @@ res://glb_inherited_scenes/ice_slime_meshes.tscn
 res://enemies/enemy_anims/clarity_infuse_left.res
 res://enemies/enemy_anims/clarity_left_slice_from_infuse.res
 res://enemies/enemy_anims/clarity_raise_right_slice.res
+res://enemies/clarity.gd
