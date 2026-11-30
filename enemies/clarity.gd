@@ -118,7 +118,8 @@ var walk_dir := Vector3.FORWARD # Randomly set when switching to walk straight
 
 @export var head_turn_speed := .06
 @export var body_turn_speed := .06
-@export var max_turn_speed := .004
+@export var max_turn_speed := .006
+var current_max_turn_speed := .006
 
 # Distance in front of herself Clarity looks in order to match anim head looking forward
 @export var look_forward_dist := 12.0
@@ -306,6 +307,8 @@ func _ready():
 	
 	blizzard_safezone_radius = blizzard_safezone_base_radius
 	
+	current_max_turn_speed = max_turn_speed
+	
 	min_long_dist_wait = phase1_min_long_dist_wait
 	max_long_dist_wait = phase1_max_long_dist_wait
 	arm_long_dist_wait_remaining = rng.randf_range(min_long_dist_wait, max_long_dist_wait)
@@ -396,7 +399,7 @@ func head_look_at_position(target_pos: Vector3):
 	var new_lerp_angle = lerp_angle(head_mesh.rotation.y, head_target_rotation.y, head_turn_speed)
 	var lerp_angle_change = new_lerp_angle - head_mesh.rotation.y
 	if abs(lerp_angle_change) > max_turn_speed:
-		head_mesh.rotation.y += lerp_angle_change / abs(lerp_angle_change) * max_turn_speed
+		head_mesh.rotation.y += lerp_angle_change / abs(lerp_angle_change) * current_max_turn_speed
 	else:
 		head_mesh.rotation.y = new_lerp_angle
 
@@ -409,7 +412,7 @@ func arm_look_at_position(target_pos):
 	var new_lerp_angle = lerp_angle(arm_meshes.rotation.y, PI + atan2(vec3_to_target.x, vec3_to_target.z), head_turn_speed)
 	var lerp_angle_change = new_lerp_angle - arm_meshes.rotation.y
 	if abs(lerp_angle_change) > max_turn_speed:
-		arm_meshes.rotation.y += lerp_angle_change / abs(lerp_angle_change) * max_turn_speed
+		arm_meshes.rotation.y += lerp_angle_change / abs(lerp_angle_change) * current_max_turn_speed
 	else:
 		arm_meshes.rotation.y = new_lerp_angle
 
@@ -420,8 +423,8 @@ func body_look_in_direction(dir: Vector3):
 	
 	var new_lerp_angle = lerp_angle(body_meshes.rotation.y, PI + atan2(-dir.x, -dir.z), body_turn_speed)
 	var lerp_angle_change = new_lerp_angle - body_meshes.rotation.y
-	if abs(lerp_angle_change) > max_turn_speed:
-		body_meshes.rotation.y += lerp_angle_change / abs(lerp_angle_change) * max_turn_speed
+	if abs(lerp_angle_change) > current_max_turn_speed:
+		body_meshes.rotation.y += lerp_angle_change / abs(lerp_angle_change) * current_max_turn_speed
 	else:
 		body_meshes.rotation.y = new_lerp_angle
 
@@ -709,6 +712,9 @@ func set_stationary(state: bool):
 
 func set_look_state(new_state: LOOK_STATE):
 	look_state = new_state
+	if new_state == LOOK_STATE.TARGET_HEAD_ARM_BODY:
+		var t = get_tree().create_tween()
+		t.tween_property(self, "current_max_turn_speed", max_turn_speed, 0.12).from(0.0)
 
 func wait_lowered_left():
 	var wait_time := randf_range(wait_lowered_left_min_secs, wait_lowered_left_max_secs)
