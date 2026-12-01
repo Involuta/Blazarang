@@ -37,3 +37,6 @@ res://enemies/clarity.gd
 res://enemies/ice_sprite_spawner.tscn
 res://glb_inherited_scenes/polyp.tscn
 res://glb_inherited_scenes/ice_slime_meshes.tscn
+res://enemies/enemy_anims/clarity_longslice.res
+res://enemies/enemy_anims/clarity_raise_right_slice.res
+res://enemies/enemy_anims/clarity_left_slice_from_infuse.res
