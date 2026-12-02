@@ -398,7 +398,7 @@ func head_look_at_position(target_pos: Vector3):
 
 	var new_lerp_angle = lerp_angle(head_mesh.rotation.y, head_target_rotation.y, head_turn_speed)
 	var lerp_angle_change = new_lerp_angle - head_mesh.rotation.y
-	if abs(lerp_angle_change) > max_turn_speed:
+	if abs(lerp_angle_change) > current_max_turn_speed:
 		head_mesh.rotation.y += lerp_angle_change / abs(lerp_angle_change) * current_max_turn_speed
 	else:
 		head_mesh.rotation.y = new_lerp_angle
@@ -411,7 +411,7 @@ func arm_look_at_position(target_pos):
 	
 	var new_lerp_angle = lerp_angle(arm_meshes.rotation.y, PI + atan2(vec3_to_target.x, vec3_to_target.z), head_turn_speed)
 	var lerp_angle_change = new_lerp_angle - arm_meshes.rotation.y
-	if abs(lerp_angle_change) > max_turn_speed:
+	if abs(lerp_angle_change) > current_max_turn_speed:
 		arm_meshes.rotation.y += lerp_angle_change / abs(lerp_angle_change) * current_max_turn_speed
 	else:
 		arm_meshes.rotation.y = new_lerp_angle
@@ -485,15 +485,13 @@ func _physics_process(delta):
 			head_look_at_position(target.global_position)
 			arm_look_at_position(target.global_position)
 			body_look_in_direction(velocity)
-		LOOK_STATE.TARGET_HEAD_ARM_BODY:
+		LOOK_STATE.TARGET_HEAD_ARM_BODY, LOOK_STATE.STOP:
 			head_look_at_position(target.global_position)
 			arm_look_at_position(target.global_position)
 			body_look_in_direction(global_position.direction_to(target.global_position))
 			snowflake_face_position(target.global_position)
 		LOOK_STATE.TARGET_BODY_FULL_ROTATION:
 			body_face_position_directly(target.global_position)
-		LOOK_STATE.STOP:
-			pass
 	if stationary:
 		velocity.x = 0
 		velocity.z = 0
@@ -714,7 +712,10 @@ func set_look_state(new_state: LOOK_STATE):
 	look_state = new_state
 	if new_state == LOOK_STATE.TARGET_HEAD_ARM_BODY:
 		var t = get_tree().create_tween()
-		t.tween_property(self, "current_max_turn_speed", max_turn_speed, 0.12).from(0.0)
+		t.tween_property(self, "current_max_turn_speed", max_turn_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
+	elif new_state == LOOK_STATE.STOP:
+		var t = get_tree().create_tween()
+		t.tween_property(self, "current_max_turn_speed", 0.0, 1.0).set_ease(Tween.EASE_OUT)
 
 func wait_lowered_left():
 	var wait_time := randf_range(wait_lowered_left_min_secs, wait_lowered_left_max_secs)
