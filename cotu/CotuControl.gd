@@ -385,7 +385,7 @@ func _physics_process(delta):
 		can_rotate = true
 	
 	if is_dodging:
-		grounded_speed = STEP_DODGE_SPEED
+		grounded_speed = walk_speed * 1.5#STEP_DODGE_SPEED
 	else:
 		grounded_speed = walk_speed
 	

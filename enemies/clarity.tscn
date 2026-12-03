@@ -348,7 +348,7 @@ noise = SubResource("FastNoiseLite_yhtpu")
 render_priority = 0
 shader = ExtResource("2_b5hl5")
 shader_parameter/base_color = Color(0.643137, 0.835294, 1, 1)
-shader_parameter/reveal = 0.0
+shader_parameter/reveal = 0.108333
 shader_parameter/edge_softness = 0.24
 shader_parameter/diagonal_flip = 0.0
 shader_parameter/noise_tex = SubResource("NoiseTexture2D_fh1pc")
@@ -1101,7 +1101,6 @@ process_material = SubResource("ParticleProcessMaterial_sa5ak")
 draw_pass_1 = ExtResource("7_i53v5")
 
 [node name="DamageOverTimeArea" type="Node3D" parent="ArmWave"]
-process_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, 2.08165e-12, 2.08165e-12)
 script = ExtResource("7_ffp3t")
 time_btwn_damage_ticks = 0.1

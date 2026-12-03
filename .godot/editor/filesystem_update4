@@ -48,3 +48,5 @@ res://enemies/enemy_anims/clarity_raise_left_slow.res
 res://enemies/enemy_anims/clarity_regenshards.res
 res://enemies/enemy_anims/clarity_spawnerboost_planet.res
 res://enemies/enemy_anims/clarity_stagger.res
+res://cotu/CotuControl.gd
+res://cotu/cotu_cb_main.tscn

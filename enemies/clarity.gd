@@ -111,7 +111,8 @@ var max_fog_radius : float # Dist from Clarity where fog is maximized
 var env_autochange := true # Fog automatically changes depending on Cotu's dist to Clarity unless the blizzard is expanding/contracting
 
 var stationary := false
-@export var walk_speed := 1.8
+@export var max_walk_speed := 1.8
+var current_walk_speed := 1.8
 var walk_dir := Vector3.FORWARD # Randomly set when switching to walk straight
 @export var walk_curved_radius := 10.0 # Radius of circle Clarity walks on
 @export var full_dash_speed := 24.0
@@ -534,7 +535,7 @@ func switch_to_straight():
 	walk_dir = get_random_flat_unit_vector()
 
 func walk_straight(dir: Vector3):
-	velocity = walk_speed * dir
+	velocity = current_walk_speed * dir
 	arm_long_dist_attack_check()
 
 var curve_center_pos := Vector3.FORWARD
@@ -550,8 +551,8 @@ func walk_circle_icon():
 	
 	# Set velocity directly
 	# This ensures the movement is always perfectly perpendicular to the center
-	velocity.x = tangent_dir.x * walk_speed
-	velocity.z = tangent_dir.z * walk_speed
+	velocity.x = tangent_dir.x * current_walk_speed
+	velocity.z = tangent_dir.z * current_walk_speed
 	
 	arm_long_dist_attack_check()
 
@@ -593,7 +594,7 @@ func walk_circle_spawner():
 		move_dir = -(tangent + vector_to_path).normalized()
 
 	# 5. Apply linear speed and let CharacterBody3D handle movement
-	velocity = move_dir * walk_speed
+	velocity = move_dir * current_walk_speed
 	
 	arm_long_dist_attack_check()
 
@@ -711,10 +712,12 @@ func set_stationary(state: bool):
 func set_look_state(new_state: LOOK_STATE):
 	look_state = new_state
 	if new_state == LOOK_STATE.TARGET_HEAD_ARM_BODY:
-		var t = get_tree().create_tween()
+		var t = get_tree().create_tween().set_parallel()
+		t.tween_property(self, "current_walk_speed", max_walk_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
 		t.tween_property(self, "current_max_turn_speed", max_turn_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
 	elif new_state == LOOK_STATE.STOP:
-		var t = get_tree().create_tween()
+		var t = get_tree().create_tween().set_parallel()
+		t.tween_property(self, "current_walk_speed", 0.0, 1.0).set_ease(Tween.EASE_IN)
 		t.tween_property(self, "current_max_turn_speed", 0.0, 1.0).set_ease(Tween.EASE_OUT)
 
 func wait_lowered_left():
@@ -856,7 +859,7 @@ func contract_blizzard_safezone(frame_duration: int):
 
 func regen_shards_mvmt():
 	var t = get_tree().create_tween()
-	var move_dir := 3 * walk_speed * target.global_position.direction_to(global_position)
+	var move_dir := 3 * current_walk_speed * target.global_position.direction_to(global_position)
 	t.tween_property(self, "velocity", Vector3.ZERO, frames(84)).from(Vector3(move_dir.x, 0, move_dir.z))
 
 func snowflake_descend():
