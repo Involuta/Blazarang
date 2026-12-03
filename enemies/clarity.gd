@@ -516,7 +516,7 @@ func get_random_flat_unit_vector() -> Vector3:
 func snowflake_entity_segment_reached():
 	segments_until_next_arm_attack -= 1
 	if segments_until_next_arm_attack <= 0:
-		segments_until_next_arm_attack = randi_range(1, 3)
+		segments_until_next_arm_attack = randi_range(2, 3)
 		# Arm is lowered at Clarity's right
 		if not arm_attacking:
 			queue_arm_attack()
