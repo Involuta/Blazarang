@@ -50,3 +50,4 @@ res://enemies/enemy_anims/clarity_spawnerboost_planet.res
 res://enemies/enemy_anims/clarity_stagger.res
 res://cotu/CotuControl.gd
 res://cotu/cotu_cb_main.tscn
+res://enemies/enemy_anims/snowflake_entity_rotateslow_3seg.res

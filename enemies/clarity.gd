@@ -34,8 +34,8 @@ enum DIST_TYPE {
 @export var phase2_max_long_dist_wait := 1
 var min_long_dist_wait := .5
 var max_long_dist_wait := 2.5
-var arm_long_dist_wait_remaining := 2.5
-var snowflake_long_dist_wait_remaining := 2.5
+
+var segments_until_next_arm_attack := randi_range(1, 3)
 var arm_attack_queued := false
 signal no_arm_attack_queued
 
@@ -312,8 +312,6 @@ func _ready():
 	
 	min_long_dist_wait = phase1_min_long_dist_wait
 	max_long_dist_wait = phase1_max_long_dist_wait
-	arm_long_dist_wait_remaining = rng.randf_range(min_long_dist_wait, max_long_dist_wait)
-	snowflake_long_dist_wait_remaining = rng.randf_range(min_long_dist_wait, max_long_dist_wait)
 	
 	switch_to_circle_icon()
 	
@@ -518,16 +516,13 @@ func get_random_flat_unit_vector() -> Vector3:
 	# 3. Return the resulting Vector3
 	return Vector3(x, 0, z)
 
-func arm_long_dist_attack_check():
-	if arm_attacking:
-		return
-	# This code block ensures start_long_dist_attack is only called once
-	if arm_long_dist_wait_remaining <= 0:
-		return
-	else:
-		arm_long_dist_wait_remaining -= get_physics_process_delta_time()
-		if not arm_attack_queued and arm_long_dist_wait_remaining <= 0:
-			queue_arm_attack()
+func snowflake_entity_segment_reached():
+	print(segments_until_next_arm_attack)
+	if not arm_attacking:
+		segments_until_next_arm_attack -= 1
+	if segments_until_next_arm_attack <= 0:
+		segments_until_next_arm_attack = randi_range(1, 3)
+		queue_arm_attack()
 
 func switch_to_straight():
 	behav_state = STRAIGHT
@@ -536,7 +531,6 @@ func switch_to_straight():
 
 func walk_straight(dir: Vector3):
 	velocity = current_walk_speed * dir
-	arm_long_dist_attack_check()
 
 var curve_center_pos := Vector3.FORWARD
 func walk_circle_icon():
@@ -553,8 +547,6 @@ func walk_circle_icon():
 	# This ensures the movement is always perfectly perpendicular to the center
 	velocity.x = tangent_dir.x * current_walk_speed
 	velocity.z = tangent_dir.z * current_walk_speed
-	
-	arm_long_dist_attack_check()
 
 func walk_circle_spawner():
 	# 1. Calculate vector from the center to our current position
@@ -595,16 +587,12 @@ func walk_circle_spawner():
 
 	# 5. Apply linear speed and let CharacterBody3D handle movement
 	velocity = move_dir * current_walk_speed
-	
-	arm_long_dist_attack_check()
 
 func switch_to_circle_icon():
-	arm_long_dist_wait_remaining = rng.randf_range(min_long_dist_wait, max_long_dist_wait)
 	behav_state = CIRCLE_ICON
 	look_state = LOOK_STATE.TARGET_HEAD_ARM_BODY
 
 func switch_to_circle_spawner():
-	arm_long_dist_wait_remaining = rng.randf_range(min_long_dist_wait, max_long_dist_wait)
 	behav_state = CIRCLE_SPAWNER
 	look_state = LOOK_STATE.TARGET_HEAD_ARM_BODY
 
