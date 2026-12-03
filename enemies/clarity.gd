@@ -134,10 +134,7 @@ var staggerable := false # When head is exposed but not glowing, staggerable is 
 @export var snowflake_hit_head_damage := 20 # When snowflake entity is hit while vulnerable, this is how the damage done to Clarity's health
 @export var snowflake_hit_dress_shard_damage := 60
 
-@export var wait_lowered_left_min_secs := .6
-@export var wait_lowered_left_max_secs := 6.0
-@export var wait_raised_left_min_secs := .6
-@export var wait_raised_left_max_secs := 6.0
+var arm_lowered_left := false # Set to true when arm is raised on Clarity's left side
 
 @export var arm_attack_chances_circling_icon = {
 	"RaiseRightSlice" : .5,
@@ -517,12 +514,41 @@ func get_random_flat_unit_vector() -> Vector3:
 	return Vector3(x, 0, z)
 
 func snowflake_entity_segment_reached():
-	print(segments_until_next_arm_attack)
-	if not arm_attacking:
-		segments_until_next_arm_attack -= 1
+	segments_until_next_arm_attack -= 1
 	if segments_until_next_arm_attack <= 0:
 		segments_until_next_arm_attack = randi_range(1, 3)
-		queue_arm_attack()
+		# Arm is lowered at Clarity's right
+		if not arm_attacking:
+			queue_arm_attack()
+		# Arm is lowered at Clarity's left
+		elif arm_attacking and arm_lowered_left:
+			# Play TriggerArmSlice anim
+			snowflake_hexagon_anim_player.play("TriggerArmRaise")
+			await snowflake_hexagon_anim_player.animation_finished
+			# Choose RaiseLeftSliceFast, RaiseLeftFast, or RaiseLeftSlow
+			var choice := randf()
+			var cumulative_weight := 0.0
+			var next_moves := ["RaiseLeftSlow"]
+			for move in next_moves:
+				# All next moves have equal weight
+				cumulative_weight += 1.0 / next_moves.size()
+				if choice <= cumulative_weight:
+					arm_anim_player.play(move)
+					return
+			arm_anim_player.play(next_moves[0])
+		# Arm is raised at Clarity's left
+		elif arm_attacking and not arm_lowered_left:
+			# Choose between LeftSliceFromWait and TriggerArmSlice --> InfuseLeft --> LeftSliceFromInfuse
+			if randf() < 0.0:
+				snowflake_hexagon_anim_player.play("TriggerFastArmSlice")
+				await snowflake_hexagon_anim_player.animation_finished
+				arm_anim_player.play("LeftSliceFromWait")
+			else:
+				snowflake_hexagon_anim_player.play("TriggerArmRaise")
+				await snowflake_hexagon_anim_player.animation_finished
+				arm_anim_player.play("InfuseLeft")
+				await arm_anim_player.animation_finished
+				arm_anim_player.play("LeftSliceFromInfuse")
 
 func switch_to_straight():
 	behav_state = STRAIGHT
@@ -676,6 +702,7 @@ func start_arm_attack():
 func end_arm_attack():
 	no_arm_attack_queued.emit()
 	arm_attacking = false
+	arm_lowered_left = true # Set to true so that it's correct next time Clarity's arm is lowered at her left
 	arm_attack_queued = false
 	"""
 	FOR TESTING: behav_state is chosen here manually instead of randomly
@@ -709,37 +736,12 @@ func set_look_state(new_state: LOOK_STATE):
 		t.tween_property(self, "current_max_turn_speed", 0.0, 1.0).set_ease(Tween.EASE_OUT)
 
 func wait_lowered_left():
-	var wait_time := randf_range(wait_lowered_left_min_secs, wait_lowered_left_max_secs)
-	await get_tree().create_timer(wait_time).timeout
-	# Play TriggerArmSlice anim
-	snowflake_hexagon_anim_player.play("TriggerArmRaise")
-	await snowflake_hexagon_anim_player.animation_finished
-	# Choose RaiseLeftSliceFast, RaiseLeftFast, or RaiseLeftSlow
-	var choice := randf()
-	var cumulative_weight := 0.0
-	var next_moves := ["RaiseLeftSlow"]
-	for move in next_moves:
-		# All next moves have equal weight
-		cumulative_weight += 1.0 / next_moves.size()
-		if choice <= cumulative_weight:
-			arm_anim_player.play(move)
-			return
-	arm_anim_player.play(next_moves[0])
+	# Now, when snowflake segments are reached, a lowered-left attack will be chosen
+	arm_lowered_left = true
 
 func wait_raised_left():
-	var wait_time := randf_range(wait_raised_left_min_secs, wait_raised_left_max_secs)
-	await get_tree().create_timer(wait_time).timeout
-	# Choose between LeftSliceFromWait and TriggerArmSlice --> InfuseLeft --> LeftSliceFromInfuse
-	if randf() < 0.0:
-		snowflake_hexagon_anim_player.play("TriggerFastArmSlice")
-		await snowflake_hexagon_anim_player.animation_finished
-		arm_anim_player.play("LeftSliceFromWait")
-	else:
-		snowflake_hexagon_anim_player.play("TriggerArmRaise")
-		await snowflake_hexagon_anim_player.animation_finished
-		arm_anim_player.play("InfuseLeft")
-		await arm_anim_player.animation_finished
-		arm_anim_player.play("LeftSliceFromInfuse")
+	# Now, when snowflake segments are reached, a raised-left attack will be chosen
+	arm_lowered_left = false
 
 func trigger_regen_shards_anims():
 	# Prevent arm and snowflake attacks from being chosen during the attack
