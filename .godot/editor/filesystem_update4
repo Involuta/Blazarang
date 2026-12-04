@@ -51,3 +51,15 @@ res://enemies/enemy_anims/clarity_stagger.res
 res://cotu/CotuControl.gd
 res://cotu/cotu_cb_main.tscn
 res://enemies/enemy_anims/snowflake_entity_rotateslow_3seg.res
+res://enemies/enemy_anims/snowflake_entity_doubleshardseq1.res
+res://enemies/enemy_anims/snowflake_entity_quadshardseq1.res
+res://enemies/enemy_anims/snowflake_entity_singleshardseq1.res
+res://enemies/enemy_anims/snowflake_entity_tripleshardseq1.res
+res://enemies/enemy_anims/snowflake_entity_quadshardfanseq1.res
+res://enemies/enemy_anims/snowflake_entity_quadshardfanseq2.res
+res://enemies/enemy_anims/snowflake_entity_quadshardsemiseq1.res
+res://enemies/enemy_anims/snowflake_entity_quadshardsemiseq2.res
+res://enemies/enemy_anims/snowflake_entity_tripleshardfanseq1.res
+res://enemies/enemy_anims/snowflake_entity_tripleshardfanseq2.res
+res://enemies/enemy_anims/snowflake_entity_tripleshardsemiseq1.res
+res://enemies/enemy_anims/snowflake_entity_tripleshardsemiseq2.res

@@ -203,6 +203,7 @@ var ice_sprite_spawner_boost := preload("res://enemies/ice_sprite_spawner_boost.
 @onready var snowflake_anim_player := $ClarityArmMeshes/SnowflakeEntity/SnowflakeEntityMeshes/AnimationPlayer
 @onready var snowflake_hexagon_anim_player := $ClarityArmMeshes/SnowflakeEntity/SnowflakeEntityMeshes/HexagonAnimationPlayer
 @onready var snowflake_central_eye_anim_player := $ClarityArmMeshes/SnowflakeEntity/SnowflakeEntityMeshes/Armature/Skeleton3D/FacePlate/SnowflakeEntityAdvancedRig/AnimationPlayer
+@onready var snowflake_face_plate_mesh := $ClarityArmMeshes/SnowflakeEntity/SnowflakeEntityMeshes/Armature/Skeleton3D/FacePlate/SnowflakeEntityAdvancedRig/Armature/Skeleton3D/FacePlate/FacePlate
 @onready var head_hurtbox := $ClarityArmMeshes/Armature/Skeleton3D/Hat_2/HeadHurtbox
 @onready var head_light := $ClarityArmMeshes/Armature/Skeleton3D/Hat_2/ClarityHead/BaseOffsetRotation/HeadMesh/HeadLight
 @onready var head_bone := $ClarityArmMeshes/Armature/Skeleton3D/Hat_2
@@ -927,18 +928,23 @@ func snowflake_glow_flash():
 	var t = get_tree().create_tween()
 	t.tween_property(snowflake_light, "light_energy", 0, .6).from(12.0)
 
+func link_face_plate_to_snowflake_hit():
+	# Get snowflake shard outline shader
+	var link_outline_shader = snowflake_face_plate_mesh.get_surface_override_material(0).next_pass as ShaderMaterial
+	# Materialize link outline
+	var t = get_tree().create_tween().set_parallel()
+	t.tween_property(link_outline_shader, "shader_parameter/outline_thickness", 0.1, .3).from(3.6)
+	t.tween_property(link_outline_shader, "shader_parameter/outline_alpha", 0.85, .3).from(0.0)
+
 func link_dress_shard_to_snowflake_hit(s: String):
 	dress_shards[s].link_snowflake_hit()
 	# Get snowflake shard outline shader
 	var shard_mesh = snowflake.find_children(s, "MeshInstance3D")[0]
 	var link_outline_shader = shard_mesh.get_surface_override_material(0).next_pass as ShaderMaterial
 	# Materialize link outline
-	var t = get_tree().create_tween()
-	t.tween_property(link_outline_shader, "shader_parameter/outline_thickness", 2.4, 0)
-	t.tween_property(link_outline_shader, "shader_parameter/outline_alpha", 0.0, 0)
-	t.set_parallel()
-	t.tween_property(link_outline_shader, "shader_parameter/outline_thickness", 0.1, .3)
-	t.tween_property(link_outline_shader, "shader_parameter/outline_alpha", 0.85, .3)
+	var t = get_tree().create_tween().set_parallel()
+	t.tween_property(link_outline_shader, "shader_parameter/outline_thickness", 0.1, .3).from(2.4)
+	t.tween_property(link_outline_shader, "shader_parameter/outline_alpha", 0.85, .3).from(0.0)
 
 # Called by SnowflakeHurtbox when snowflake entity is hit
 func on_snowflake_hit(a: Area3D):
