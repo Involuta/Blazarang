@@ -516,12 +516,15 @@ func get_random_flat_unit_vector() -> Vector3:
 func snowflake_entity_segment_reached():
 	segments_until_next_arm_attack -= 1
 	if segments_until_next_arm_attack <= 0:
-		segments_until_next_arm_attack = randi_range(2, 3)
 		# Arm is lowered at Clarity's right
 		if not arm_attacking:
+			# In lowered left state, don't wait as long as you would in lowered right state
+			segments_until_next_arm_attack = randi_range(2, 3)
 			queue_arm_attack()
 		# Arm is lowered at Clarity's left
 		elif arm_attacking and arm_lowered_left:
+			# In raised left state, wait as long as you would in lowered left state
+			segments_until_next_arm_attack = randi_range(2, 3)
 			# Play TriggerArmSlice anim
 			snowflake_hexagon_anim_player.play("TriggerArmRaise")
 			await snowflake_hexagon_anim_player.animation_finished
@@ -538,6 +541,8 @@ func snowflake_entity_segment_reached():
 			arm_anim_player.play(next_moves[0])
 		# Arm is raised at Clarity's left
 		elif arm_attacking and not arm_lowered_left:
+			# In lowered right state, wait longer than you would in lowered left state
+			segments_until_next_arm_attack = randi_range(2, 4)
 			# Choose between LeftSliceFromWait and TriggerArmSlice --> InfuseLeft --> LeftSliceFromInfuse
 			if randf() < 0.0:
 				snowflake_hexagon_anim_player.play("TriggerFastArmSlice")
