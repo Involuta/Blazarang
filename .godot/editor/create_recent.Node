@@ -1,15 +1,16 @@
+Node3D
+GPUParticles3D
+AnimationPlayer
+AnimationTree
 MeshInstance3D
 DamageOverTimeArea
-GPUParticles3D
 Hitbox
 CollisionShape3D
 Area3D
 StaticBody3D
-Node3D
 MultiHurtboxChild
 BoneAttachment3D
 GPUTrail3D
-AnimationPlayer
 CSGBox3D
 CSGTorus3D
 CSGCombiner3D
@@ -24,7 +25,6 @@ GPUParticlesAttractorSphere3D
 Node2D
 SubViewport
 OmniLight3D
-AnimationTree
 Trail3D
 FogVolume
 GPUParticlesAttractorVectorField3D
