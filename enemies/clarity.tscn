@@ -23,26 +23,26 @@
 
 [sub_resource type="Gradient" id="Gradient_0utni"]
 offsets = PackedFloat32Array(0, 0.138728, 0.586705, 0.812139, 1)
-colors = PackedColorArray(0, 0, 0, 0.188235, 0.421731, 0.421731, 0.421731, 0.352941, 0.827451, 0.827451, 0.827451, 0.141176, 0.835294, 0.835294, 0.835294, 0.282353, 0.843184, 0.843184, 0.843184, 0)
+colors = PackedColorArray(0.235294, 0.235294, 0.235294, 0.282353, 0.470588, 0.470588, 0.470588, 0.588235, 0.827451, 0.827451, 0.827451, 0.352941, 0.835294, 0.835294, 0.835294, 0.282353, 0.843184, 0.843184, 0.843184, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_qls30"]
 gradient = SubResource("Gradient_0utni")
 
 [sub_resource type="Curve" id="Curve_ebyc3"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.025678, 0.357065), 0.0, 0.0, 0, 0, Vector2(0.502458, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0235376, 0.59529), 0.0, 0.0, 0, 0, Vector2(0.502458, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="CurveTexture" id="CurveTexture_uenxs"]
 curve = SubResource("Curve_ebyc3")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_540m2"]
-direction = Vector3(2.08165e-12, 2.08165e-12, 1)
-flatness = 0.9
+direction = Vector3(2.08165e-12, 1, 2.08165e-12)
+spread = 12.0
 gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
-initial_velocity_min = 18.0
-initial_velocity_max = 18.0
-scale_min = 6.0
-scale_max = 12.0
+initial_velocity_min = 9.0
+initial_velocity_max = 9.0
+scale_min = 7.5
+scale_max = 7.5
 scale_curve = SubResource("CurveTexture_uenxs")
 color_ramp = SubResource("GradientTexture1D_qls30")
 
