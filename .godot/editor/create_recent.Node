@@ -1,11 +1,11 @@
+CollisionShape3D
+Hitbox
+DamageOverTimeArea
 GPUParticles3D
 Node3D
 AnimationPlayer
 AnimationTree
 MeshInstance3D
-DamageOverTimeArea
-Hitbox
-CollisionShape3D
 Area3D
 StaticBody3D
 MultiHurtboxChild
