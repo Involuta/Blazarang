@@ -3650,15 +3650,16 @@ Secretly madly in love (or lust) with Greg
 Cotu’s Trophy Wall
 Cotu has a wall of trophies in his realm for every boss he kills. These trophies are usually body parts or weapons. The player can interact with each trophy to see notes Cotu wrote about the boss
 X
-God of Starsteel
-Popular during the tournament and was a favorite to win. Lost unexpectedly early to another top contender.
+X’s head
+God of starsteel. A passionate fighter hungry for glory.
 Grow-a-Gator
-Giant tooth
-God of growth(?)
-Unpredictable and cunning. Still learning about boundaries. Not much else is known about it since it was just born.
+Giant eyeball with a cubic pupil decorated with teeth arranged in a necklace
+God of scales. An aggressive, malicious, evil terrorist. A newborn who attempted to join the tournament past the enrollment deadline and attacked gyms in a blind fury.
 Future Blade
+The Future Blade, a mega naginata (a naginata with an extremely long blade) coated in and filled with deadly ClF3 venom
+God of telegraphs. An intelligent tactician loved and hated by many. Accidentally provided helpful insights to fighters around him by thinking out loud constantly.
 His body is based on a robber fly, which hunts by tackling its prey in midair and injecting them with venom. Robber flies hunt similarly to dragonflies, which have the highest recorded hunting success rate of any animal (97%).
-His venom is chlorine trifluoride, one of the strongest known oxidizers. It’s reactive enough to corrode stainless steel, glass, and rock (i.e. silicate minerals) and can even react with xenon, a noble gas. Future Blade’s venom is a deadly threat to most gods, which is likely why he’s ranked so high despite telegraphing his attacks.
+His venom is chlorine trifluoride, one of the strongest known oxidizers. It’s reactive enough to corrode stainless steel, glass, and rock (i.e. silicate minerals) and can even react with xenon, a noble gas. Future Blade’s venom is a deadly threat to most gods and is the secret behind how he’s ranked so high despite telegraphing his attacks.
 Why ClF3 instead of other chemicals?
 Players are more likely to know about it (due to infamous incidents described below)
 ClF3 has recorded instances of corrosion outside the lab, unlike other powerful chemicals like PtF6 and FOOF
@@ -3669,6 +3670,9 @@ ClF3 is a liquid at room temperature, which is approximately the temperature of 
 PtF6 has a melting point of 61.3 °C/142.3 °F, making it a solid at room temperature
 FOOF is so volatile that it rapidly decomposes into F2 and O2 at room temperature. It even decomposes at a rate of 4% per day at cryogenic temperatures
 Can’t metals be protected from ClF3 with a passivated metallic fluoride layer (i.e. fluorine gas can be gradually introduced to the metal to create the fluoride layer)? No because the blade itself would cut through the fluoride exterior, allowing the venom to pass through to the raw metal and burn it
+Neuro
+Neuro’s “head” (cell body + dendrites)
+Rogue immortal who stole the soul of their god to participate in the tournament, which was an unforgivable crime appalling to all gods. Their god is Brian, the god of thinking.
 
 Character Theme Stances
 Each character has a stance on the central theme question. The degree to which they agree or disagree with the protagonist’s stance, and their relationship to the protagonist, determines their story role
@@ -3929,7 +3933,14 @@ Cutscene that plays when Cotu makes it to a high rank in the gala (or makes it t
 Blackstar is grateful that Cotu made it this far so he can help her reincarnate. She’s also grateful that her friend is back
 She walks up to him and hugs him. After a moment of surprise and hesitation, he hugs her back. He has a look of sadness that turns into quiet resolution
 
-Story Progression Arcs/Episodes (uses Plot Idea 3C)
+X’s Character Arc
+He wants to train the gods bc they’re much weaker than him
+He quickly succeeds and fighters improve exponentially
+The elites, some of whom were trained by X, surpass X in various ways, so he begins training
+X unlocks his Tempered form
+He easily destroys elites, some of whom he trained. He feels disappointed that it was easy and deep down, fears that his one purpose in life is about to be fulfilled on the first try. He doesn’t outwardly blame anyone for this. He knows that both he and his opponents tried their best. He’s just sad, which fits his tempered state
+Blazarang fights him and becomes the first to push his Tempered form to its limits
+Blazarang defeats X. X thanks Blazarang for making him the happiest he’s ever felt in his life
 
 Notes for full version:
 Idea: for certain levels/bosses, give the player a limited number of attempts before the level/boss becomes unavailable for the rest of the playthrough
@@ -4616,40 +4627,33 @@ Blaze meeting Jab Crab
 Blaze: “What’s up. Wanna spar?”
 Jab Crab: “Sure, I’d love to!”
 X meeting Blaze for the first time
-Setup: Blaze is shown to be timid and polite. Blaze tried to spar with X. He tried to ask politely or do it the right way (e.g. signing up on a list) but was rejected. Blaze wants to know why
-X: “You have the lowest maximum stability of any god I have observed and you have no defense to compensate for it. Your only evasive maneuver consumes 18% of your maximum stability and you use it ____ times per minute on average, making you the only god who needs to manage self-damage in order to not self-destabilize.”
-Blaze: “I-”
-X: “Your best wins are Gauntlet Variant 1 and Jab Crab: training dummies and a spineless casual. You are obviously a low-tier god. Someone like you is not worth my time.”
-X walks away for a bit
-Blaze: “Fool.”
-X slowly turns his head backward
-Blaze: “Let me ask you something simple: do you know what I’m the god of?”
-X: “...”
-Blaze: “You really have no idea? I guess I shouldn’t be surprised; you can’t get to know someone just by watching them through a camera and looking at some numbers. After all, you couldn’t learn the one thing that actually matters.”
-X’s posture becomes angrier. “The source of your power is meaningless if you’re weak.”
-(Heavy WIP) Blaze chuckles: “Do you really believe that? There are gods out there that draw power from the strongest things in the universe, but they just didn’t start out strong like you. Give them just a little time, and they’ll surpass you. Or should I say, we will?”
-X fully faces Blaze. “What are you?”
-Blaze walks backwards into a realm room with the door open. “See for yourself.”
-Blaze’s realm becomes visible
-X: “What the-is that a black hole?”
-Blaze’s voice becomes more menacing: “I am your biggest threat. Once I reach full power, I will be the greatest fighter to ever live. Knowing this, are you still going to walk away? Are you really going to come face-to-face with your greatest adversary, and choose to keep him weak? What kind of fighter are you? Are you afraid?”
-X ignites. He suddenly dashes to Blaze
-X: “I DO NOT FEAR YOU.”
-Blaze: “Then step inside.”
-X moves forward and gets in Blaze’s face: “If you’re eliminated from the tournament before I am, I will never spar with you again for the rest of our infinite lives.”
-Blaze: “Deal.”
-X: “And one more thing: I only spar to the death.”
-Blaze: “I’ll die as many times as it takes for me to become champion.”
-X: “Be prepared to do that.”
-X and Blaze after their first sparring session
-X: “Blaze…thank you.”
-Blaze: ?
-X: “You were right. My way of measuring gods was flawed. I need to consider the nature of their abilities and their long term potential to accurately assess their strength.”
-Blaze: “Glad I could help.”
-X turns to leave: “If you don’t follow through on your promise, I’ll be disappointed.”
-Blaze: “What promise?”
-X: “To be my greatest adversary.”
-Blaze: “...you won’t be disappointed.”
+Setup: X unexpectedly invites Blaze to spar despite the fact that he’s weaker than most other gods in the gym
+(cool line where X identifies that Blaze is the god of black holes)
+Blaze: “H-h-how did you know?”
+X: “The diamond drones are highly sensitive to radiation. They detected Hawking radiation from your body and weapon.”
+Blaze: “Huh…”
+X: “As the god of black holes, you have the potential to become the strongest, but somehow you are weak in every way. If you spar me, you can reach your full potential faster.”
+Blaze: “I appreciate it, X, but how am I going to spar with someone at your level?”
+X: “I won’t use the full extent of my capabilities. I will reduce my maximum output by 60%. I will also telegraph my attacks and give you opportunities to punish them.”
+Blaze: “You’ll still fight me at a full 40?”
+X: “I know you can handle it.”
+Blaze, internally: (does this guy know me better than I know myself?)
+Blaze: “Why are you helping me?”
+See X’s villain monologue
+X’s villain monologue
+X: “Right now, my one goal in life is to become Champion of the Universe, but there’s a fundamental problem with that. The way this universe was created is flawed. None of the gods were born with their full power. Most were born weak and feeble, and still are. Defeating them as they are now would be too easy. Until they become strong and learn how to fight, this tournament and the ones after will all be meaningless. I can’t fix what’s already broken, but that won’t stop me from trying. I’ll make the gods as strong as I can. I will train them to become stronger, smarter, and better at fighting, especially the ones with high potential like you, so that you will become your best selves, and destroying you all will be truly meaningful.”
+Notes:
+While X is talking about the gods’ weakness, we see gauntlet soldiers fumbling about while some small gods watch, Grow-a-Gator’s egg, and possibly Elite Gunner looking disappointed
+In Gauntlet Gym 2, there’s a clear power difference compared to Gym 1. Characters frequently mention training with X and talk about how quickly they’re improving thanks to him
+X and Blaze talk about skill trees
+X: (line saying how he’s far from his full potential)
+Blaze: “Really? How far along are you in your skill tree?”
+X: “What’s a skill tree?”
+Blaze: Erm, it’s what I use to upgrade myself. When I get enough experience, I can choose a skill to boost myself permanently.”
+X: “Hmm. Maybe every god has their own system.”
+Blaze: “What’s yours?”
+X: “I won’t tell you.”
+…
 Greg seeing Blackstar for the first time
 Blackstar is talking to Cotu or is occupied with some other task
 Greg is supposed to politely greet Blackstar
