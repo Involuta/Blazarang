@@ -387,6 +387,8 @@ Save this for the full polished version
 Giant worm whose mouth is open and pointing down at the arena from far above. This is the source of the enemies
 Idea: Cotu eventually enters its mouth and fights the Centipede inside
 Lore: this worm is the mites’ realm. The Centipede is the true god of the bugs and is sending out its babies and pets to play
+Review this vid for ideas
+What Are Mites? https://www.youtube.com/watch?v=nFLQvtHnzOQ
 Hard egg: egg about the size of a bigweb egg that’s simply a solid object in the arena. Breaks (disappears) after a while. No mites can destroy it except charging hopmites
 Test if mites can navigate around solid objects that aren’t part of the nav mesh (simply add a collision shape on top of the ground)
 They can! I tested this with a cube over twice their width and they could still navigate around it. With a smaller round object, they could totally avoid it
@@ -1848,18 +1850,197 @@ Point 2: Another reason to make other bosses first is that I conceptualized seve
 Implement typical boss 1: Future Blade (because his idea is the most solid out of all not-yet-made bosses)
 Implement typical boss 2: Grow-a-Gator (because his idea is the second most solid; I’m more willing to change Gator to fit or contrast FB)
 After thinking more about how the Future Blade fight will go and after thinking of the new jellyfish colony idea, I now no longer feel the need to do mold-making bosses first. I have addressed Point 1 because I now have a better grasp on what the mold is; it’s rapid grounded attacks. Gauntlet var 1, mites, X, and Future Blade all (or will all) cover the ground with quick attacks. To make a fight that breaks the mold, I just have to make it mostly airborne. I addressed Point 2 because I now have a solid idea of how Clarity phase 1 should go, so I no longer need to reshape phase 1 to fit other fights/levels
-Current task
 Behavior & Attacks
 Initially, each jelly spawns at a different y coordinate and a random radius
-Each jelly flies in a flat circle + a small random y vel. This y vel changes every so often to add chaos to the movement. The jellies’ mvmt and positions collectively form a rough dome shape
+Each jelly flies in a flat circle + a small random y vel. This y vel changes every so often to add chaos to the movement. Each jelly faces in the direction that it’s moving in. The jellies’ mvmt and positions collectively form a rough dome shape
 Each jelly does contact damage and frostbite, preventing Cotu from leaving the swarm
-When it loads, the level script starts a timer that lasts about as long as the phase 2 snowflake entity’s 3 segment rotation. When the timer stops, one or more jelly pods form
+When it loads, the level script starts a timer that lasts about as long as the phase 2 snowflake entity’s 3 segment rotation. When the timer stops, 1-3 jelly pods form
 When a pod forms, its starting location is chosen first. This location can be anywhere in the jelly dome. A pod node then spawns at that location
-A pod node is just a Node3D with 6 child Node3Ds forming the vertices of a hexagon around it. The central node looks at the target, which affects the child nodes’ orientations and positions. The central node also moves slowly in a circular path
+A pod node is just a Node3D with 6 child Node3Ds forming the vertices of a hexagon around it (the hexagon faces forward, so it’s flat in the XY plane). The central node looks at the target, which affects the child nodes’ orientations and positions. The central node also moves slowly in a flat circle in the dome
 When a pod node spawns, 6 random nearby jellies (i.e. any 6 jellies within the pod formation radius) tween towards the pod child nodes and match their positions and orientations. Each jelly starts moving one by one at about the same rate as snowflake entity little shards move in the SingleShardSequence1 telegraph anim. Note: the jellies face in the opposite direction of the child nodes so that their arms face the target instead of their bells
 The jellies wait until all of them are in the pod, then they all charge up their shard shots simultaneously. If a jelly is hit, its chargeup is interrupted and it’s stunned, but it doesn’t affect the rest of the jellies in the pod. The jellies are all facing the same direction as the pod’s center, so their shots aren’t traveling exactly twds the target, but around it
 After the pod shoots, each jelly tweens back towards its starting height, radius, and speed
-Put the above info into VSCode Copilot
+If there aren’t enough surviving jellies to form all the requested pods, the num of pods decreases until it is possible to fully form them. If there aren’t enough jellies for 1 pod, the pod doesn’t form at all
+Make the level yourself as a copy of snow_level_test_env, then create the script for the level but keep it empty
+Put the above info into VSCode Copilot and ask it to:
+Write the level script (snow_level_phase1.gd)
+Make the pod scene
+Prompt: Look at the following description for a group of enemies. Edit the script snow_level_phase1.gd to instantiate the members of and control this group of enemies. The scene for each individual jellyfish isn’t made yet; as a placeholder, use a preloaded scene called ice_jellyfish.tscn. To make the jellyfish shoot an ice shard, use its shoot function. Also create the pod scene and use the pod scene in the level script. If there’s any part of the provided info that is unclear and necessary for your work, don’t make assumptions; ask me first and/or put a placeholder.
+Make jelly pods keep periodically appearing after every phase_start_delay seconds; rename the variable to a more appropriate name. Also rotate the pod slot positions so that the top of the hexagon is a corner instead of a flat edge.
+The dome position shouldn’t depend on Cotu’s position; it should be a stationary point in the world on the ground (y=10). A pod’s central node also shouldn’t move in a circular path around its current position; it should move in a flat circle path around the dome (randomly btwn either CW or CCW) as if it were a new jelly.
+Pods should not appear below a certain height. Add this feature and make it controllable via an exported parameter. Also, when jellies return from their pods to their usual orbits, they come to a sudden stop before suddenly starting their orbit again. Make the transition between the return to orbit and the orbit itself more smooth and seamless.
+Make the jellies have a slower start when going from the pod back to orbit
+Make the jellies smoothly rotate back to their orbit rotations when transitioning out of their pods. Currently, when a pod forms, the jellies correctly smoothly rotate from their orbit rotations to their pod rotations, but after firing the shot, each jelly suddenly jolts to a new rotation. It then keeps that rotation as it moves back into its orbital path, and then once it’s back in its orbital path, it stays crooked and doesn’t rotate to match its velocity correctly. Fix these issues.
+Replace placeholder meshes with actual jellyfish meshes
+Put the ice fairy meshes but give it 6 arms, make the arms about 50% longer, and make the meshes rotate about their local fwd axis as they orbit, but not rotate when they’re in a pod
+Prompts:
+The ice jellyfish scene now contains the visuals of the ice fairy scene. Modify the visuals so that the ice fairy now has 6 arms, make the arms about 50% longer by changing the meshes and not their node transforms, and make the meshes rotate about their local fwd axis as they orbit, but not rotate when they’re in a pod
+Currently, the arms rotate about the vertical axis (when moving in their flat orbit paths), not their local forward axis; fix this. Move the arms slightly farther from the center as well. Also, please make the arms slowly open and close very slightly as the jellyfish orbits. The arms should not move when the jelly is in a pod.
+I meant to say that the arms should rotate about the jelly’s local forward axis, not each arm’s local forward axis. This way, the arms rotate as a collective. Also, from what I can see, it seems that the bases of the arms slowly move twd and away from the jelly’s center while the jelly orbits. Instead, make the bases of the arms not move in and out; only the tips of the arms should move in and out (i.e. the tips get closer together and farther away cyclically, so the arms rotate about their bases). To recap, there are 2 different rotations total: all arms rotate together about the jelly’s fwd axis, and the bases of the arms rotate to make the tips go closer and farther away in a cycle. Both of these rotations only occur while the jelly is orbiting and pause while the jelly is in a pod.
+The arms now rotate about the jelly’s fwd axis correctly, but the arms don’t appear to be opening/closing (i.e. rotating the tips closer and farther). Also, the projectiles are firing in the opposite direction now for some reason; fix that.
+Currently, jellies all disperse from a pod simultaneously. Make them exit the pod one at a time in the same order and same speed as when they entered the pod. ← NOTE: I changed my mind on this and removed it
+Increasing the number of jellyfish seems to increase the rate at which pods form. Is this true? If so, change it so that the pod formation rate stays the same regardless of the number of jellyfish (unless there aren’t enough surviving jellyfish to accommodate the num of pods requested, at which point the max num of full pods forms and no partial pods form). Every pod interval secs ± some random variation, one or more pods form simultaneously. When the pods form, the pod interval timer should not change. After all of the pods shoot their shot and disperse, then the pod interval timer should reset and start counting down again.
+Change the Custom AABB of all meshes in the jellyfish visual so that they will contain the entire dome, let’s do a 200x200 size box
+Add jelly sweeps: 1-3 jellyfish descend to ground level, line up horizontally, then the center jellyfish looks directly at a pt whose XZ is the center of the dome and the Y = its y level. The other jellies look in the same dir as the center (so the side jellies don’t look directly at the target but beside it), then they rush to the other side of the dome before returning to orbit. If there aren’t enough jellies for the amt requested, the amt requested decreases by 1
+Question: what is the logic behind when sweeps vs pods happen? They shouldn’t happen at the same time, but how many sweeps happen before a pod wave? → Sweeps happen about once every second IF a pod wave isn’t in progress. As soon as a pod wave begins, no new sweep begins. Also, 2 sweeps can’t start at the same time, BUT there’s nothing stopping another sweep from starting when one is already in progress
+Make jelly sweep scene, which has the same concept as the pod where it’s just Node3Ds (“slots”) that the jellies will move to
+Make start_sweep_sequence func, which repeatedly runs sweeps in the same way as pods
+Make find_sweep_plans func, which randomly selects a jelly to be an anchor for a sweep (the center slot) and randomly chooses jellies near it to join. If there aren’t enough jellies for the sweep request (e.g. 3 jellies are requested, but only 2 are available), the requested num decreases by 1 and the func checks available jellies again
+Make a new func run_sweep_attack. In it…
+Instantiates jelly sweep scene
+Use jelly.move_into_slot to move jellies into sweep scene slots
+Use tweens to move the jellies across the floor (make a func in the jelly script that does this, then call it)
+Delete the sweep scene
+Make script for sweep scene. In it, make configure func and register_members func
+Question: should sweep mvmt be in jellyfish script or sweep script? For now it’s in sweep script. Btw sweep script has no chargeup; it just immediately moves twd the center of orbit → move it to jelly script
+In jellyfish script, make sweep func
+Jelly can’t be added to pod while sweeping
+In level script, replace all instances of jelly.is_in_pod with jelly.is_in_formation
+In jelly script, replace all is_in_pod with is_in_formation, which is true when a jelly is in either a pod or sweep
+Global rotation/basis doesn’t need to be set bc it was already set by the SLOT state process code
+Tween global position along jelly’s transform.basis.z
+Add jellyfish hit particles and death particles
+P: Change jellyfish hit and death particles to be the same as the ice sprite’s
+Make jellyfish stagger when hit while charging an attack
+Make stagger anim
+I used a bunch of prompts to try to generate an anim, but I kept wanting so many microadjustments that I just decided to make it myself
+Ask Copilot to trigger the anim when jellyfish is hit while charging, then after the anim, exit the pod and return to the dome. If all 6 jellyfish in the pod are hit, the pod disappears as well
+P: I created a stagger animation in the ice jellyfish scene called “stagger” and reset some code from earlier. Trigger the animation when the jellyfish is hit while charging an ice shot, then after the animation, exit the pod and return to the dome. If all 6 jellyfish in the pod are hit, the pod disappears/is considered dispersed as well.
+Add stagger particles
+Fix bug where jellyfish is referenced by a pod operation in snow_level_phase1.gd when the jellyfish is already dead
+Make bug occur in code simply by playing the game normally. Eventually you’ll kill a jelly that’s summoned to a pod
+Send error to Copilot and give it brief background info
+P: Rarely, when killing a jellyfish, I get the following error on line 137 on snow_level_phase1.gd - Trying to assign invalid previously freed instance.
+Bug was caused by not checking whether the jelly exists (is valid) before assigning it to a variable
+Add pod orbit speed variation
+Make jelly ice shot charge anim
+Make jelly play charge anim while charging an ice shot
+Add jelly dome blizzard logic
+Blizzard fog thickness and damage-over-time hitbox work the same way as Clarity
+P: In the snow_level_phase1 scene and script, implement the same blizzard hitbox logic as the clarity.gd script. Create a new damage over time hitbox in snow_level_phase1, then control the hitbox in snow_level_phase1.gd. Treat the dome center as the blizzard center.
+P: Now add blizzard visuals that work equivalently to the clarity.gd script. When the player walks outside of the dome, the blizzard hitbox activates and the fog begins to appear. As the player re-enters the dome, the blizzard hitbox deactivates and the fog fades.
+Polish environmental visuals
+Make sky darker
+Brighten jellies if needed
+Add snow particles and make them follow blizzard logic
+Make jellies form more of a dome than a cylinder
+Did this simply by removing min_jelly_radius as a concept
+Add fog around dome visible from inside the dome so it’s hard to see past the jellies
+Make jellies look scarier; right now they’re extremely unintimidating due to their round bell shape and short tentacles
+Make them look like creepy deep sea jellies
+Long thin tentacles
+Smaller bell that resembles an eye with complex layers/patterns on its edges and/or center (to make it look like a damaged deranged pupil)
+Turns out long thin tentacles make them look flimsy and less intimidating, try making them long and medium-thick
+Manually make jelly orbit anim (the code makes the arms go to the wrong positions when the arm sizes are changed)
+Make the jelly in Blender so it’s easier to animate
+Make jelly sweep anim
+Jelly pulls its arms together and starts rotating rapidly like a drill
+Particle and glow effects
+Import Blender jelly into Godot
+Add rapidly generated particles that fly outward
+Make arms change color
+Add fog clumps (also add this to shoot anim)
+Stop jellies from orbiting in middle of dome
+Remove ice jellyfish vertical speed, which causes it to drift towards the center of the dome
+Turn ice fairies in phase 2 to ephyrae (plural of ephyra)
+Make ephyra meshes in Blender
+Apply mesh modifiers and clean vertices
+Make rig (find a way to make radially symmetrical limbs)
+Make ice projectile charge anim
+Import meshes to ice fairy scene and replace jellyfish meshes
+Make charge anim play in new ephyra mesh when ice fairy tries to shoot
+Make ephyra appear at correct times when sprite spawns and dies
+Since spawner will be redesigned to a polyp, which in real life spawns ephyrae instead of jellyfish eggs, make ice fairies spawn as ephyrae instead of starting out as sprites
+Remove all ice sprite anims
+Remove all ice sprite code
+Make ephyra hurtboxes (one on center, one on each arm)
+Make arm hurtboxes as children of arms. If that doesn’t work, just use 1 big cylinder since the arms are close together and slightly smaller than the rose anyway
+Make ephyra have a light border and a dark mostly transparent interior
+Try a shader. If that doesn’t work (since the ephyra is translucent), try making a border mesh in Blender and giving it a light material
+Make the border mesh and make sure it has enough segments in each arm such that each arm can bend properly
+Assign border mesh a new material
+Join the border mesh and the ephyra mesh
+Reparent ephyra mesh to the armature to remake the weights
+Import new ephyra to Godot and create the border material
+Make ephyra spawn anim (starts fully uncurled, but starts white before cooling down to its natural dark color)
+Make ice sprite spawner look like a polyp
+Idea: Polyp is made of 3 rings made of connected hexagons
+As spawner object rises, the lowest ring appears, then the next ring, and so on. If the spawner gets boosted, the appearance anim gets boosted by the same speed change
+Each ring makes enemies spawn faster
+Alt idea: realistic polyp (layers w arms)
+
+
+Make sketches and/or models in Blender and see which one you like best
+Stacking multiple ephyra meshes
+
+
+“Petals” look too smooth to be intimidating, try the sharper/more numerous tentacles like in the photos. Is this realistic? Yes; if you look closely at the photos, there are more tentacles in each layer than there are arms in the resulting ephyrae. Why? As the polyp grows, the tentacles fuse with each other to form the arms. Therefore, it makes sense that each layer of the polyp should have many more “petals” than the ephyra has arms
+Spiky layers
+
+Rings of hexagonal crystals
+
+I like the rings of hexagonal crystals; commit to this
+Add cool designs to the crystals
+
+Apply mesh modifiers
+Make ring spawn anims (and rig if necessary)
+Should hexagons spawn in individually to form the ring, or should the ring appear all at once? → Appear all at once. If individual pieces come in one at a time, the polyp looks like a synchronized effort from smaller, less dangerous entities, not a giant intimidating figure in and of itself
+Since the rings will only shrink, rotate, and fade in, just make the anims in Godot instead of Blender
+Make crystals glow brighter with each ring
+Make polyp stay in the same place as the icosahedron moves upward thru it
+Make ice sprites droplet-shaped so they feel more like video game slimes and so they match jellyfish egg design
+Make mesh (make it look like a slime)
+Make rig (just use 1 bone)
+Make jump anim (scale and move the bone)
+Import to Godot and make jump anim play on a loop, also just make the slime move towards the target without jumping so that the jump anim is the only thing handling the jumping
+All arm slices feel anticlimactic given the buildup they have; try making all arm slice attacks spawn a lingering hitbox or delayed explosion
+(notes, not a task) All arm slice attacks make the arm glow blue, then create a triangular wave outward (like a Crucible Knight’s stomp from Elden Ring) that covers a huge area outward and lasts for a few seconds. It’s filled with fog and ice crystals and deals rapid damage over time
+Create top-level arm wave node as a child of Clarity
+Make and test hitbox
+Add lingering fog clouds and lingering snowflake particles
+Make arm glow in normal slice anims
+Make arm wave node effects play in normal slice anims
+Make arm wave’s rotation match ClarityArmMeshes’ rotation at the moment when it appears; make it not follow otherwise (it’s a child of Clarity by default)
+(notes, not a task) Currently, it’s impossible to tell where the wave hitbox will be before it comes out. Also, each slice attack is way more powerful than it was before and is now unfair for the player. Both of these issues can be solved if Clarity exposes her head to shine a cone of light on the ground showing where the hitbox will be (and also maybe emits snow from the head instead of an invisible source on the ground. The attack is then both telegraphed and counterable via stagger
+Make flat mesh on ground displaying where wave hitbox will be as a child of ClarityArmMeshes
+Noise texture where black spots are transparent
+Make Clarity raise her head in normal slice anims and display the mesh
+Make mesh appear starting from Clarity’s position and sweep fwd
+Make sweeping edge rounded instead of flat
+Arm wave is still too OP since Clarity rotates to face you directly right before sending it. Stop Clarity from rotating while the arm wave telegraph is visible and only allow her to rotate again after the wave ends (if she rotates while the arm wave telegraph is still visible, the telegraph rotates to match your position too, and if the telegraph follows you, it indicates that the wave is able to follow you too when it’s deployed, which makes it feel more unfair to the player than it actually is)
+Limit Clarity’s rotation speed so that when she’s too far (rotationally) she doesn’t quickly rotate to face you after attacking
+Make Clarity slowly accelerate to her max rotation speed instead of starting at that rotation speed immediately after attacking
+Make Clarity slowly decelerate to 0 rotation speed when she switches her look state to stop
+Make Clarity also accelerate/decel mvmt speed at the same time as her rotation speed so she doesn’t just mindlessly drift sideways while her attack is fully charged
+Make arm wave hitbox area match particles
+Idea: LongSlice deploys tornado
+Try making LongSlice deploy a normal arm wave first to see how it feels
+This turns LongSlice into a mixup that punishes the player for doing the usual counterplay to RightSlice. For RightSlice, it’s optimal to move to Clarity’s right so you’re underneath the blade when it slices, but if you do this against LongSlice, you’ll be hit by the blade as it swings down to the right. Now the player has to think about standing under the blade and attacking (just bc u can) or standing under the blade and dodging
+Deploying a tornado doesn’t add any layers to the fight; the shard attacks, Clarity’s hat’s falling snow, and the desire to aim properly at the snowflake entity and head already encourage the player to keep their distance from her, so adding another attack that does this is unnecessary for the beginning of the fight
+Snowflake entity triggers arm attack after every segment rotation so snowflake entity feels more controlling
+Clarity script starts w 1-3 segments_before_next_arm_attack
+After every SE rotation segment, the rotation anim calls a func that dec the var by 1. Also in this func, if the var hits 0…
+And you’re in neutral: queue_arm_attack
+And you’re in lowered left: raise left
+And you’re in raised left: infused slice left
+Add the snowflake shard link shader to the snowflake entity’s face plate, then make the shader appear when the snowflake entity begins a shard seq telegraph
+Idea: allow snowflake entity to move around to make it harder to stagger
+Idea: figure 8
+Alt idea: 6 points on a hexagon; it reaches each point every 2 snowflake segments
+This simply doesn’t look good
+Current task
+Slightly widen snowfall from Clarity’s head so the particles are more visible and it’s harder to camp by being next to Clarity
+Phase 2.2 tornado attack: instead of a spawner boost, Clarity can use the tip of her arm shard to summon a tornado that travels in a counterclockwise arc inside the blizzard safezone (CCW bc that’s the dir the arm travels when returning to neutral)
+Full tornado vfx (as opposed to partial/forming tornado vfx)
+DOT hitbox
+Tornado formation particle effects
+Clouds form starting from the ground moving upwards into the sky
+Clarity forms a tornado when she does the spawner boost anim (just to see what it looks like)
+Tornado slowly drifts in a certain arc path (try moving the nado using the nado’s own animation player to change the pos of its visuals)
+Idea: Clarity drill sweep attack (same as jellyfish sweep)
+Add background elements
+Harmless jellyfish
+Idea: giant ephyra sprites? Think of the flower clouds from Spongebob
 Create Ephyra visuals
 Make sketch
 
@@ -1885,13 +2066,8 @@ Favorites:
  thin eye shape makes it look like a realistic eye
  looks cutest and friendliest
 Idea: ephyra is animated to show Clarity’s soul’s/mind’s complexity compared to other gods
-Make solid body (in pieces)
-Make rig
-Make ice sprites droplet-shaped so they feel more like video game slimes and so they match jellyfish egg design
-Idea: snowflake entity buzzsaw attack
-While ice sprite spawner is rising, Clarity can raise the arm to touch the snowflake entity’s eye, then bring the arm down in front of her while spinning the snowflake faster and faster, then releasing it like an ice sprite spawner planet to orbit around the ice sprite spawner before returning to Clarity OR launch it towards the target like a boomerang, then it comes back and Clarity catches it/pins it with her arm and puts it back in its place
-Make ice sprite spawner look like a polyp
-As spawner object rises, a Blender anim plays where a polyp grows. The lowest ring rises and grows, then when it reaches its max height, a new ring rises and grows, and so on. If the spawner gets boosted, the anim gets boosted by the same speed change
+Make frame-by-frame mesh animation somehow (i.e. maybe you can make a mesh, then capture a snapshot of it as a keyframe, then move a component to make a brand new mesh)
+Alt idea: instead of an ephyra, the icon is a basic hexagon shape that’s animated in complex ways
 Implement Phase 3 (if necessary)
 Idea: humanoid
 Has a secretary bird-like face, a more feminine human-shaped chest, and a solid dress instead of dress shards. She has 1 arm with a cake-knife looking shard for a hand and maybe a long baggy sleeve made of icicles. She can use this to throw shards. Maybe she has shards orbiting around the back of her head
@@ -1915,23 +2091,23 @@ Clubbed mydas fly (fly anatomy, band on waist)
 Moves in sudden bursts of speed like an insect, even in casual settings (although with less speed)
 Does huge slashes and moves in quick, long dashes, but has “before-images” that show what he’s going to do a while before he does it
 Moves so frequently and quickly that the lingering before-images make it look/feel like several enemies are fighting you
-Only shows before-images when the sword is unsheathed and in his hands
+Only shows before-images when he wants to perform a fast dash slash; he can attack without creating a before-image, but he moves at his regular speed, which is slow and reactable
 Before-image visual logic: when FB plans to dash slash, his semi-transparent before-image does the slash, leaving its own after-images in its path. These after-images are even more transparent and fade away briefly after spawning. The before-image also fades slightly, but quickly stops fading and just lingers until the real FB performs the dash slash himself and ends up in the same position as the before-image
-FB can “lie” and create a fake before-image that is distinct from the original in some way, likely the sword and outline color
-Lies can be created at the same time as real before-images to deceive/confuse the player
 After sending out a before-image, FB can change his mind and do something else, causing another before-image to appear and making the original disappear
 Has a wide variety of dash slashes and a few tricks
-Sword throw: FB throws his sword, then dashes over to catch the sword. This creates 2 before-images: one that lasts from the windup of the throw to the exact moment where it leaves his hands, and one that starts when he catches it and ends when he either sheathes the sword or does his next attack
-Lie Double Slash: FB dash slashes from a position with both a real dash slash and a lie dash slash
-Phase 2: FB transforms even more into a robber fly, discards some of his fashion, grows wings and possibly exposes an additional pair of limbs, and becomes even faster and generates even more images. He also coats his sword in corrosive venom using his beak
-This venom is actually chlorine trifluoride, one of the strongest oxidizers known to man. It’s reactive enough to corrode stainless steel, glass, and rock (i.e. silicate minerals). Since these are the most common chemicals present in god bodies (because they are the most common chemicals of solid objects in the universe), FB’s venom is a deadly threat to most gods, which may be why he’s ranked so high despite his disability. He’s predictable, but he only needs a few hits to kill you
+Delayed Double Slash: FB sends 2 dash slash before-images in two different directions. One dash is performed immediately while the other is in the distant future (FB plans to fly back to that spot in the future and dash in the other dir)
+Trick Double Slash: FB sends 2 dash slash before-images in two different directions but flies directly at the target and slashes normally instead of dash slashing immediately (FB plans to fly back to that spot in the future and dash in both directions)
+Phase 2: FB transforms even more into a robber fly, discards some of his fashion, reveals his wings and possibly exposes an additional pair of limbs, and becomes even faster and generates even more images. He also coats his sword in corrosive venom using his beak
+This venom is actually chlorine trifluoride, one of the strongest oxidizers known to man. It’s reactive enough to corrode stainless steel, glass, and rock (i.e. silicate minerals). Since these are the most common chemicals present in god bodies (because they are the most common chemicals of solid objects in the universe), FB’s venom is a deadly threat to most gods, which may be why he’s ranked so high despite his telegraphs. He’s predictable, but he only needs a few hits to kill you
 Monologue idea:
 FB envenomates his blade
-FB: “Since you made it this far, and you seem pretty chill, I’ll let you in on my big secret. I call myself Future Blade on purpose. It draws attention to my biggest weakness, and takes attention away from my biggest strength: venom. Even though it’s my trump card, my name and reputation alone made it so easy to forget. Just one touch, and…I’ll let you learn what happens next.”
+FB: “Since you made it this far, and you seem like a chill guy, I’ll let you in on a little secret. I call myself Future Blade on purpose. It draws attention to my biggest weakness, and distracts people from my biggest strength: my venom. Even though it’s my trump card, my name and reputation alone made it so easy to forget. Just one touch, and…I’ll let you learn what happens next.”
 Phase 2 attacks:
-Flying thrust: FB sometimes flies up into the air and dive thrusts to the ground to attack. This creates a before-image in the air with FB’s wings exposed . Hitting a wing is one of the only ways (or the only way) to damage FB in phase 2
-Tackle: FB sheaths the sword and flies directly at the target to tackle it with his robber fly legs. Since the sword is sheathed, FB creates no before-image but moves much more slowly. Upon landing the tackle on Cotu, a grab animation plays where FB injects Cotu with his venomous beak
-Idea: FB grows an extremely durable exoskeleton. The only way to damage FB is to hit him in midair while his wings are exposed. This is most likely to occur when FB shows a before-image in flight with his wings wide open
+Flying thrust: FB sometimes flies up into the air and dive thrusts to the ground to attack. This creates a before-image in the air with FB’s wings exposed . Hitting a wing is one of the only ways (or the only way) to damage FB in phase 2 (without using the “hater” idea)
+Tackle: without using a dash, FB flies directly at the target to tackle it with his robber fly legs. Upon landing the tackle on Cotu, a grab animation plays where FB injects Cotu with his venomous beak
+Idea: FB has “haters”, minions in his realm who want to sabotage him. You can use them to your advantage in some way(s) (e.g. stunning/distracting him?)
+FB’s haters exist bc he hates himself (he’s ugly, he telegraphs everything, he talks too much, he has haters)
+Haters weren’t an issue in FB’s previous fights bc his opponent’s realm typically had enough influence to weaken them, entrap them, or make them disappear completely. Since Blaze has little to no realm influence, the haters roam free, much to FB’s dismay
 Idea: chats with friends while waiting for you to challenge him. Conversations are long and organic; they’re the type of conversation you’d hear between girls in public and want to eavesdrop on
 FB
 Smart, toxic, and responsible. Sassy
