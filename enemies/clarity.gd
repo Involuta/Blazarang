@@ -1041,6 +1041,8 @@ func spawn_snownado():
 	snownado_anim_player.play("RotateStationary")
 	await snownado_anim_player.animation_finished
 	snownado_anim_player.play("ArcDrift")
+	await snownado_anim_player.animation_finished
+	snownado.queue_free()
 
 func on_spawner_max_height_reached():
 	# Set flag so that RegenShards triggers JumpShot
