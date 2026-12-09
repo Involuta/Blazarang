@@ -189,6 +189,7 @@ var transparent_mat := preload("res://textures/clear_tile.tres")
 var infused_slice_hitbox := preload("res://enemies/clarity_infused_slice_hitbox.tscn")
 var ice_sprite_spawner := preload("res://enemies/ice_sprite_spawner.tscn")
 var ice_sprite_spawner_boost := preload("res://enemies/ice_sprite_spawner_boost.tscn")
+var snownado := preload("res://enemies/snownado.tscn")
 @onready var blizzard_center : Node3D = self
 @onready var arm_anim_player := $ClarityArmMeshes/AnimationPlayer # Depends on Clarity.glb. Plays stagger anim after anim tree is set inactive
 @onready var arm_meshes := $ClarityArmMeshes # The ClarityMeshes associated with the arm
@@ -211,8 +212,6 @@ var ice_sprite_spawner_boost := preload("res://enemies/ice_sprite_spawner_boost.
 @onready var blizzard_light := $ClarityArmMeshes/BlizzardLight
 @onready var blizzard_hitbox := $BlizzardDOT
 @onready var snowfall_particles := $SnowfallParticles
-@onready var feet_fog := $FogVolume/FeetFog
-@onready var body_cloud := $FogVolume/BodyCloud
 @onready var scarf1_anim_player := $ClarityArmMeshes/ClarityScarf/AnimationPlayer
 @onready var scarf2_anim_player := $ClarityArmMeshes/ClarityScarf2/AnimationPlayer
 
@@ -338,7 +337,7 @@ func _ready():
 	snowflake_anim_player.play("RotateSlow3Seg")
 	
 	# FOR TESTING: play JumpShot to reach phase 2 immediately
-	#snowflake_anim_player.play("JumpShot")
+	snowflake_anim_player.play("JumpShot")
 	
 	# FOR TESTING: play RegenShards to reach phase 2 immediately
 	#switch_to_stop()
@@ -1032,6 +1031,16 @@ func spawn_ice_sprite_spawner_boost():
 	level.add_child.call_deferred(inst)
 	await inst.tree_entered
 	inst.global_position = arm_tip_pt.global_position
+
+func spawn_snownado():
+	var inst = snownado.instantiate()
+	level.add_child.call_deferred(inst)
+	await inst.tree_entered
+	inst.global_position = arm_tip_pt.global_position
+	var snownado_anim_player = inst.find_child("AnimationPlayer")
+	snownado_anim_player.play("RotateStationary")
+	await snownado_anim_player.animation_finished
+	snownado_anim_player.play("ArcDrift")
 
 func on_spawner_max_height_reached():
 	# Set flag so that RegenShards triggers JumpShot

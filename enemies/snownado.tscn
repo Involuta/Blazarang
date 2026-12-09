@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://dvwomxm86tas5"]
+[gd_scene load_steps=53 format=3 uid="uid://dvwomxm86tas5"]
 
 [ext_resource type="Script" path="res://general_scripts/damage_over_time_area.gd" id="2_411dp"]
 [ext_resource type="Script" path="res://general_scripts/hitbox.gd" id="3_8vv5h"]
@@ -22,8 +22,8 @@ curve = SubResource("Curve_ebyc3")
 direction = Vector3(2.08165e-12, 1, 2.08165e-12)
 spread = 12.0
 gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
-initial_velocity_min = 9.0
-initial_velocity_max = 9.0
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
 scale_min = 7.5
 scale_max = 7.5
 scale_curve = SubResource("CurveTexture_uenxs")
@@ -390,8 +390,79 @@ initial_velocity_max = 18.0
 scale_min = 0.03
 scale_max = 0.03
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hq0jr"]
+radius = 2.0
+
+[sub_resource type="Animation" id="Animation_s4bm3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(19.6824, 3.8147e-06, 43.0601)]
+}
+
+[sub_resource type="Animation" id="Animation_2ips5"]
+resource_name = "ArcDrift"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/RevolvingVisuals:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5, 3, 4.5, 6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(3.48787e-16, 6.28319, 3.48787e-16), Vector3(3.48787e-16, 12.5664, 3.48787e-16), Vector3(3.48787e-16, 18.8496, 3.48787e-16), Vector3(3.48787e-16, 25.1327, 3.48787e-16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/RevolvingVisuals/ShaftClouds:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/RevolvingVisuals/SnowParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(18, 2.08165e-12, 27)]
+}
+
 [sub_resource type="Animation" id="Animation_1yeor"]
-resource_name = "rotate_loop"
+resource_name = "RotateStationary"
 length = 1.20001
 loop_mode = 1
 tracks/0/type = "value"
@@ -406,25 +477,101 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(3.48787e-16, 6.28319, 3.48787e-16)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/RevolvingVisuals/ShaftClouds:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/RevolvingVisuals/SnowParticles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Visuals:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_us0i5"]
+resource_name = "Deactivate"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/RevolvingVisuals/ShaftClouds:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/RevolvingVisuals/SnowParticles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m5l6c"]
 _data = {
-"rotate_loop": SubResource("Animation_1yeor")
+"ArcDrift": SubResource("Animation_2ips5"),
+"Deactivate": SubResource("Animation_us0i5"),
+"RESET": SubResource("Animation_s4bm3"),
+"RotateStationary": SubResource("Animation_1yeor")
 }
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_hq0jr"]
-radius = 2.0
 
 [node name="Snownado" type="Node3D"]
 
 [node name="Visuals" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6824, 3.8147e-06, 43.0601)
 
 [node name="RevolvingVisuals" type="Node3D" parent="Visuals"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="ShaftClouds" type="GPUParticles3D" parent="Visuals/RevolvingVisuals"]
 transform = Transform3D(1, -3.48787e-16, 1.09164e-09, 3.48787e-16, 1, -3.48787e-16, 6.22435e-12, 3.48787e-16, 1, 2.08165e-12, 2.08165e-12, 2.08165e-12)
-amount = 45
+emitting = false
+amount = 42
 lifetime = 3.0
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_540m2")
@@ -440,26 +587,27 @@ draw_pass_1 = SubResource("QuadMesh_u4yw5")
 
 [node name="SnowParticles" type="GPUParticles3D" parent="Visuals/RevolvingVisuals"]
 transform = Transform3D(1, -2.34153e-24, -1.05407e-08, -1.26643e-23, 1, 8.5626e-24, 9.31176e-09, 1.2228e-23, 1, 2.08165e-12, 2.08165e-12, 2.08165e-12)
+emitting = false
 amount = 180
 local_coords = true
 process_material = SubResource("ParticleProcessMaterial_h6nyt")
 draw_pass_1 = ExtResource("3_16dy5")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-autoplay = "rotate_loop"
-libraries = {
-"": SubResource("AnimationLibrary_m5l6c")
-}
-
-[node name="DamageOverTimeArea" type="Node3D" parent="."]
+[node name="DamageOverTimeArea" type="Node3D" parent="Visuals"]
 script = ExtResource("2_411dp")
 time_btwn_damage_ticks = 0.15
 
-[node name="EnemyHitbox" type="Area3D" parent="DamageOverTimeArea"]
+[node name="EnemyHitbox" type="Area3D" parent="Visuals/DamageOverTimeArea"]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("3_8vv5h")
 frostbite_buildup = 9
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageOverTimeArea/EnemyHitbox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visuals/DamageOverTimeArea/EnemyHitbox"]
 shape = SubResource("CylinderShape3D_hq0jr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "Deactivate"
+libraries = {
+"": SubResource("AnimationLibrary_m5l6c")
+}
