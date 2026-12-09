@@ -1015,8 +1015,8 @@ emission_ring_axis = Vector3(2.08165e-12, -1, 2.08165e-12)
 emission_ring_height = 2.08165e-12
 emission_ring_radius = 1.5
 emission_ring_inner_radius = 2.08165e-12
-direction = Vector3(0.3, -1, 2.08165e-12)
-spread = 30.0
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
+spread = 36.0
 gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
 initial_velocity_min = 2.4
 initial_velocity_max = 3.6
@@ -1025,8 +1025,8 @@ scale_max = 0.03
 color_ramp = SubResource("GradientTexture1D_uv60a")
 
 [sub_resource type="Gradient" id="Gradient_ninjf"]
-offsets = PackedFloat32Array(0, 0.297688, 0.586705, 1)
-colors = PackedColorArray(1, 1, 1, 0.235294, 1, 1, 1, 0.352941, 0.560955, 0.560955, 0.560955, 0.235294, 0.281187, 0.281187, 0.281187, 0)
+offsets = PackedFloat32Array(0, 0.297688, 0.561358, 0.793734, 1)
+colors = PackedColorArray(0.940636, 0.940636, 0.940636, 0.235294, 0.705882, 0.705882, 0.705882, 0.470588, 0.352941, 0.352941, 0.352941, 0.376471, 0.317647, 0.317647, 0.317647, 0.352941, 0.281187, 0.281187, 0.281187, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_yhm0a"]
 gradient = SubResource("Gradient_ninjf")
@@ -1043,16 +1043,17 @@ emission_shape = 6
 emission_ring_axis = Vector3(2.08165e-12, -1, 2.08165e-12)
 emission_ring_height = 2.08165e-12
 emission_ring_radius = 1.2
-emission_ring_inner_radius = 0.6
-direction = Vector3(0.45, -1, 2.08165e-12)
+emission_ring_inner_radius = 1.2
+direction = Vector3(2.08165e-12, -1, 2.08165e-12)
 spread = 36.0
-gravity = Vector3(2.08165e-12, 0.45, 2.08165e-12)
+gravity = Vector3(2.08165e-12, 0.36, 2.08165e-12)
 initial_velocity_min = 2.4
 initial_velocity_max = 3.0
-scale_min = 1.8
-scale_max = 3.6
+scale_min = 4.8
+scale_max = 4.8
 scale_curve = SubResource("CurveTexture_aqu6u")
 color_ramp = SubResource("GradientTexture1D_yhm0a")
+hue_variation_min = -0.1
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_78nim"]
 render_priority = 0
@@ -2297,17 +2298,21 @@ draw_pass_1 = SubResource("BoxMesh_ltq1a")
 
 [node name="HatSnowParticles" type="GPUParticles3D" parent="DressShardMaster"]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 2.08165e-12, 10.5, 2.08165e-12)
-amount = 210
+amount = 180
 lifetime = 2.7
+visibility_aabb = AABB(-200, -200, -200, 400, 400, 400)
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_pcb0r")
 draw_pass_1 = ExtResource("7_i53v5")
 
 [node name="HatFallingClouds" type="GPUParticles3D" parent="DressShardMaster"]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 2.08165e-12, 12, 2.08165e-12)
 cast_shadow = 0
-amount = 240
+amount = 90
 lifetime = 6.0
 preprocess = 1.5
+visibility_aabb = AABB(-200, -200, -200, 400, 400, 400)
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_22vdl")
 draw_pass_1 = SubResource("QuadMesh_fxxhb")
 
