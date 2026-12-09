@@ -1,12 +1,12 @@
-res://enemies/snownado.tscn
-res://shaders/black_outline.gdshader
-res://enemies/clarity_arm_shard.gdshader
+res://enemies/clarity.tscn
 res://textures/clear_tile.tres
 res://textures/noise_texture_2d.tres
 res://shaders/smoke_LOD.tres
 res://shaders/ring_appear.gdshader
 res://glb_meshes/snowflake_particle_mesh.res
 res://glb_meshes/long_hexagon_particle_mesh.res
+res://shaders/black_outline.gdshader
+res://enemies/clarity_arm_shard.gdshader
 res://shaders/noise_transparency.gdshader
 res://GPUTrail-main/shaders/trail.gdshader
 res://GPUTrail-main/shaders/trail_draw_pass.gdshader
@@ -33,9 +33,7 @@ res://shaders/sobel_outline.gdshader
 res://enemies/snowflake_link_outline.gdshader
 res://enemies/ground_glow.gdshader
 res://enemies/clarity_dress_shard.gdshader
-res://enemies/clarity.tscn
-res://enemies/enemy_anims/clarity_spawnerboost_planet.res
-res://enemies/clarity.gd
 res://enemies/ice_sprite_spawner.tscn
+res://enemies/snownado.tscn
 res://enemies/x_volcano.tscn
-res://enemies/enemy_anims/snowflake_entity_rotateslow_1seg.res
+res://enemies/clarity.gd
