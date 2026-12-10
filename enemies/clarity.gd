@@ -337,7 +337,7 @@ func _ready():
 	snowflake_anim_player.play("RotateSlow3Seg")
 	
 	# FOR TESTING: play JumpShot to reach phase 2 immediately
-	#snowflake_anim_player.play("JumpShot")
+	snowflake_anim_player.play("JumpShot")
 	
 	# FOR TESTING: play RegenShards to reach phase 2 immediately
 	#switch_to_stop()
@@ -624,7 +624,8 @@ func switch_to_circle_icon():
 	look_state = LOOK_STATE.TARGET_HEAD_ARM_BODY
 
 func switch_to_circle_spawner():
-	behav_state = CIRCLE_SPAWNER
+	#behav_state = CIRCLE_SPAWNER
+	behav_state = CIRCLE_ICON
 	look_state = LOOK_STATE.TARGET_HEAD_ARM_BODY
 
 func switch_to_special():
@@ -1015,12 +1016,12 @@ func spawn_ice_sprite_spawner():
 	await inst.tree_entered
 	inst.global_position = arm_shard_mesh.global_position
 	inst.global_position.y = min_y_pos
-	blizzard_center = inst
+	#blizzard_center = inst
 	# Wait for ice sprite spawner visuals to get referenceable
 	await get_tree().create_timer(.1).timeout
 	# Clarity now faces the ice sprite spawner visuals
 	# so she fires the arm shard at the visuals on her next jump shot
-	target = inst.rising_visuals
+	#target = inst.rising_visuals
 	# Prevent another ice sprite spawner from being spawned in future jump shots
 	ice_sprite_spawner_spawned = true
 	# Receive signal for when ice sprite spawner reaches max height
