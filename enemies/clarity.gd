@@ -49,6 +49,8 @@ var ice_sprite_spawner_spawned := false
 var spawner_max_height_reached := false
 var spawner_exploded := false
 
+var snownado_orbiting := false # Set to true after snownado forms
+
 @export var min_y_pos := 10.0 # y pos of arena floor, ie X's minimum y position
 
 @export var blizzard_safezone_base_radius := 15.0 # Safezone radius at start of fight
@@ -190,6 +192,7 @@ var infused_slice_hitbox := preload("res://enemies/clarity_infused_slice_hitbox.
 var ice_sprite_spawner := preload("res://enemies/ice_sprite_spawner.tscn")
 var ice_sprite_spawner_boost := preload("res://enemies/ice_sprite_spawner_boost.tscn")
 var snownado := preload("res://enemies/snownado.tscn")
+var snownado_inst : Node3D = null
 @onready var blizzard_center : Node3D = self
 @onready var arm_anim_player := $ClarityArmMeshes/AnimationPlayer # Depends on Clarity.glb. Plays stagger anim after anim tree is set inactive
 @onready var arm_meshes := $ClarityArmMeshes # The ClarityMeshes associated with the arm
@@ -212,6 +215,7 @@ var snownado := preload("res://enemies/snownado.tscn")
 @onready var blizzard_light := $ClarityArmMeshes/BlizzardLight
 @onready var blizzard_hitbox := $BlizzardDOT
 @onready var snowfall_particles := $SnowfallParticles
+@onready var snownado_pivot := $SnownadoPivot
 @onready var scarf1_anim_player := $ClarityArmMeshes/ClarityScarf/AnimationPlayer
 @onready var scarf2_anim_player := $ClarityArmMeshes/ClarityScarf2/AnimationPlayer
 
@@ -497,6 +501,7 @@ func _physics_process(delta):
 				walk_straight(walk_dir)
 			CIRCLE_ICON:
 				walk_circle_icon()
+				snownado_orbit(delta)
 			CIRCLE_SPAWNER:
 				walk_circle_spawner()
 			SPECIAL, STOP:
@@ -565,10 +570,8 @@ func walk_straight(dir: Vector3):
 
 var curve_center_pos := Vector3.FORWARD
 func walk_circle_icon():
-	curve_center_pos = target.global_position
-	
 	# Calculate the vector from center to current position (the Radius)
-	var radius_vec = (global_position - curve_center_pos).normalized()
+	var radius_vec = (global_position - target.global_position).normalized()
 	
 	# Calculate the Tangent (the direction of travel)
 	# Rotating the radius vector 90 degrees on the Y axis
@@ -1034,16 +1037,22 @@ func spawn_ice_sprite_spawner_boost():
 	inst.global_position = arm_tip_pt.global_position
 
 func spawn_snownado():
-	var inst = snownado.instantiate()
-	level.add_child.call_deferred(inst)
-	await inst.tree_entered
-	inst.global_position = arm_tip_pt.global_position
-	var snownado_anim_player = inst.find_child("AnimationPlayer")
-	snownado_anim_player.play("RotateStationary")
-	await snownado_anim_player.animation_finished
-	snownado_anim_player.play("ArcDrift")
-	await snownado_anim_player.animation_finished
-	snownado.queue_free()
+	if snownado_inst != null:
+		return
+	snownado_inst = snownado.instantiate()
+	snownado_pivot.add_child.call_deferred(snownado_inst)
+	await snownado_inst.tree_entered
+	snownado_inst.global_position = arm_tip_pt.global_position
+	# Wait until the tornado forms, then allow it to orbit
+	await get_tree().create_timer(1.0).timeout
+	snownado_orbiting = true
+	#var snownado_anim_player = snownado_inst.find_child("AnimationPlayer")
+	#snownado_anim_player.play("RotateStationary")
+
+func snownado_orbit(delta):
+	if not snownado_orbiting:
+		return
+	snownado_pivot.rotate_y(-delta / 5.0)
 
 func on_spawner_max_height_reached():
 	# Set flag so that RegenShards triggers JumpShot
