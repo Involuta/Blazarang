@@ -10,6 +10,7 @@ var max_height_reached := false
 @export var max_height := 60.0
 var ring0_active := false
 var ring1_active := false
+var exploded := false
 @export var exploded_height := 30.0
 @export var min_scale := 3.0
 @export var max_scale := 6.0
@@ -165,7 +166,7 @@ func _physics_process(delta):
 
 func spawn_ice_enemy():
 	var sprite_instance
-	if max_height_reached:
+	if exploded:
 		sprite_instance = ice_fairy.instantiate()
 	else:
 		sprite_instance = ice_sprite.instantiate()
@@ -178,6 +179,7 @@ func boost():
 	rise_speed = rise_speed_boosted
 
 func explode():
+	exploded = true
 	anim_player.play("explode")
 	var t = create_tween().set_parallel()
 	t.tween_property(rising_visuals, "position", Vector3.UP * exploded_height, 1.0).set_ease(Tween.EASE_OUT)

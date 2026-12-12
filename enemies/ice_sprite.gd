@@ -15,6 +15,7 @@ var follow_speed := 5.0 # Ice sprite follow speed is set to be very similar to i
 @export var jump_vertical_speed := 3.6
 
 var explosion_triggered := false # Set to true when close to player
+var exploded := false # Set to true after exploding
 @export var explode_secs := 6.0
 
 var aiming_at_target := true
@@ -38,10 +39,11 @@ func _ready():
 func _physics_process(delta):
 	if not explosion_triggered and global_position.distance_to(target.global_position) < target_distance:
 		start_attack()
-	follow()
-	if !is_on_floor():
-		velocity.y -= .67 * gravity * delta
-	move_and_slide()
+	if not exploded:
+		follow()
+		if !is_on_floor():
+			velocity.y -= .67 * gravity * delta
+		move_and_slide()
 	if global_position.y < -100:
 		queue_free()
 
@@ -63,6 +65,7 @@ func start_attack():
 
 # Called by hurtbox OR chargeup anim
 func death_effect():
+	exploded = true
 	# If the explosion was triggered, explode ice sprite
 	if explosion_triggered:
 		anim_player.play("explode")

@@ -191,6 +191,7 @@ var transparent_mat := preload("res://textures/clear_tile.tres")
 var infused_slice_hitbox := preload("res://enemies/clarity_infused_slice_hitbox.tscn")
 var ice_sprite_spawner := preload("res://enemies/ice_sprite_spawner.tscn")
 var ice_sprite_spawner_boost := preload("res://enemies/ice_sprite_spawner_boost.tscn")
+var ice_sprite_spawner_inst_visuals : Node3D = null
 var snownado := preload("res://enemies/snownado.tscn")
 var snownado_inst : Node3D = null
 @onready var blizzard_center : Node3D = self
@@ -740,9 +741,15 @@ func set_stationary(state: bool):
 func set_look_state(new_state: LOOK_STATE):
 	look_state = new_state
 	if new_state == LOOK_STATE.TARGET_HEAD_ARM_BODY:
+		if target != icon:
+			target = icon
 		var t = get_tree().create_tween().set_parallel()
 		t.tween_property(self, "current_walk_speed", max_walk_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
 		t.tween_property(self, "current_max_turn_speed", max_turn_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
+	elif new_state == LOOK_STATE.TARGET_BODY_FULL_ROTATION:
+		# If spawner has spawned but not exploded yet, shoot at the spawner visuals
+		if ice_sprite_spawner_spawned and !spawner_exploded:
+			target = ice_sprite_spawner_inst_visuals
 	elif new_state == LOOK_STATE.STOP:
 		var t = get_tree().create_tween().set_parallel()
 		t.tween_property(self, "current_walk_speed", 0.0, 1.0).set_ease(Tween.EASE_IN)
@@ -825,8 +832,8 @@ func expand_blizzard_safezone(frame_duration: int):
 	
 	var t = get_tree().create_tween().set_parallel()
 	t.tween_property(self, "blizzard_safezone_radius", blizzard_safezone_expanded_radius, frames(frame_duration))
-	t.tween_property(blizzard_light, "light_color", Color.SNOW, frames(frame_duration))
-	t.tween_property(blizzard_light, "light_volumetric_fog_energy", 12.0, frames(frame_duration))
+	#t.tween_property(blizzard_light, "light_color", Color.SNOW, frames(frame_duration))
+	#t.tween_property(blizzard_light, "light_volumetric_fog_energy", 12.0, frames(frame_duration))
 	#t.tween_property(sky, "sky_top_color", Color.LIGHT_SKY_BLUE, frames(frame_duration))
 	#t.tween_property(sky, "sky_horizon_color", Color.SKY_BLUE, frames(frame_duration))
 	#t.tween_property(sky, "ground_horizon_color", Color.SKY_BLUE, frames(frame_duration))
@@ -1028,7 +1035,7 @@ func spawn_ice_sprite_spawner():
 	await get_tree().create_timer(.1).timeout
 	# Clarity now faces the ice sprite spawner visuals
 	# so she fires the arm shard at the visuals on her next jump shot
-	#target = inst.rising_visuals
+	ice_sprite_spawner_inst_visuals = inst.rising_visuals
 	# Prevent another ice sprite spawner from being spawned in future jump shots
 	ice_sprite_spawner_spawned = true
 	# Receive signal for when ice sprite spawner reaches max height
@@ -1067,7 +1074,7 @@ func on_spawner_max_height_reached():
 func spawner_explode():
 	if not (spawner_max_height_reached and not spawner_exploded):
 		return
-	target.get_parent().explode()
+	ice_sprite_spawner_inst_visuals.get_parent().explode()
 	# If the arm touches the spawner again, on_spawner_explode isn't called again
 	spawner_exploded = true
 	blizzard_center = self
