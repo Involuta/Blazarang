@@ -682,8 +682,12 @@ func trigger_arm_attack_or_regen_shards(ac: Dictionary):
 		snowflake_hexagon_anim_player.play("TriggerArmRaise")
 		await snowflake_hexagon_anim_player.animation_finished
 		# Play arm anim
-		var chosen_attack = choose_attack(ac)
-		arm_anim_player.play(chosen_attack)
+		# Choose snownado if you're in phase 2.2 and there's no snownado yet
+		if ice_sprite_spawner_spawned and snownado_inst == null:
+			arm_anim_player.play("SpawnSnownado")
+		else:
+			var chosen_attack = choose_attack(ac)
+			arm_anim_player.play(chosen_attack)
 		return
 	
 	var chosen_attack = trigger_regen_shards_or_return_attack_string(ac)
