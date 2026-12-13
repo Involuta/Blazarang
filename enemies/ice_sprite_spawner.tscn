@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bg48lfbn1h34h"]
+[gd_scene load_steps=30 format=3 uid="uid://bg48lfbn1h34h"]
 
 [ext_resource type="Script" path="res://enemies/ice_sprite_spawner.gd" id="1_p5m4w"]
 [ext_resource type="PackedScene" uid="uid://bryh388y16f43" path="res://glb_inherited_scenes/polyp.tscn" id="2_0wk6e"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://namwvkk58jhe" path="res://sprites/blurry_circle.png" id="3_gms0c"]
 [ext_resource type="Script" path="res://general_scripts/damage_over_time_area.gd" id="4_1uke8"]
 [ext_resource type="Script" path="res://general_scripts/hitbox.gd" id="5_aeffj"]
-[ext_resource type="ArrayMesh" uid="uid://c62dcg0fxmat1" path="res://glb_meshes/snowflake_particle_mesh.res" id="6_j8l7h"]
 [ext_resource type="Shader" uid="uid://vvgsovx2psnk" path="res://shaders/smoke_LOD.tres" id="7_bu7u5"]
 [ext_resource type="ArrayMesh" uid="uid://d1vjlc1x8tyik" path="res://glb_meshes/long_hexagon_particle_mesh.res" id="8_8wm8a"]
 
@@ -33,28 +32,6 @@ emission_energy_multiplier = 0.03
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_pmbbr"]
 height = 60.0
 radius = 3.0
-
-[sub_resource type="Gradient" id="Gradient_lgt54"]
-offsets = PackedFloat32Array(0, 0.526012, 1)
-colors = PackedColorArray(0.344767, 0.660412, 0.914527, 1, 0.548962, 0.772177, 0.963378, 1, 0.231014, 0.563762, 0.812967, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_paov1"]
-gradient = SubResource("Gradient_lgt54")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gyud0"]
-emission_shape = 6
-emission_ring_axis = Vector3(2.08165e-12, -1, 2.08165e-12)
-emission_ring_height = 2.08165e-12
-emission_ring_radius = 0.6
-emission_ring_inner_radius = 0.3
-direction = Vector3(2.08165e-12, -1, 2.08165e-12)
-spread = 15.0
-gravity = Vector3(2.08165e-12, 2.08165e-12, 2.08165e-12)
-initial_velocity_min = 0.6
-initial_velocity_max = 1.2
-scale_min = 0.02
-scale_max = 0.03
-color_ramp = SubResource("GradientTexture1D_paov1")
 
 [sub_resource type="Gradient" id="Gradient_lt7b8"]
 offsets = PackedFloat32Array(0, 0.138728, 1)
@@ -130,7 +107,7 @@ length = 0.10001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("RisingVisuals/HatSnowParticles:emitting")
+tracks/0/path = NodePath("RisingVisuals/HatFallingClouds:emitting")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -142,7 +119,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("RisingVisuals/HatFallingClouds:emitting")
+tracks/1/path = NodePath("RisingVisuals/FootDOTArea/EnemyHitbox:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -154,31 +131,31 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("RisingVisuals/FootDOTArea/EnemyHitbox:monitorable")
+tracks/2/path = NodePath("RisingVisuals/StaggerHexagonParticles:emitting")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [true]
+"values": [false]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("RisingVisuals/StaggerHexagonParticles:emitting")
+tracks/3/path = NodePath("Polyp/HexRing2:transparency")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [1.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("Polyp/HexRing2:transparency")
+tracks/4/path = NodePath("Polyp/HexRing1:transparency")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -190,22 +167,10 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("Polyp/HexRing1:transparency")
+tracks/5/path = NodePath("Polyp/HexRing0:transparency")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [1.0]
-}
-tracks/6/type = "value"
-tracks/6/imported = false
-tracks/6/enabled = true
-tracks/6/path = NodePath("Polyp/HexRing0:transparency")
-tracks/6/interp = 1
-tracks/6/loop_wrap = true
-tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
@@ -241,22 +206,10 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("RisingVisuals/HatSnowParticles:emitting")
+tracks/2/path = NodePath("RisingVisuals/FootDOTArea/EnemyHitbox:monitorable")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("RisingVisuals/FootDOTArea/EnemyHitbox:monitorable")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -521,13 +474,6 @@ frostbite_buildup = 3
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RisingVisuals/FootDOTArea/EnemyHitbox"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.08165e-12, -30, 2.08165e-12)
 shape = SubResource("CylinderShape3D_pmbbr")
-
-[node name="HatSnowParticles" type="GPUParticles3D" parent="RisingVisuals"]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 2.08165e-12, 2.08165e-12, 2.08165e-12)
-amount = 200
-lifetime = 8.0
-process_material = SubResource("ParticleProcessMaterial_gyud0")
-draw_pass_1 = ExtResource("6_j8l7h")
 
 [node name="HatFallingClouds" type="GPUParticles3D" parent="RisingVisuals"]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 2.08165e-12, 2.08165e-12, 2.08165e-12)
