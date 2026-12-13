@@ -466,6 +466,7 @@ transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 0, 0)
 
 [node name="HexRing2" parent="Polyp" index="0"]
 transform = Transform3D(0.866025, -1.27665e-16, 0.5, 3.48787e-16, 1, -3.48787e-16, -0.5, 4.76452e-16, 0.866025, 0, 3.7, 0)
+transparency = 1.0
 surface_material_override/0 = SubResource("StandardMaterial3D_b24no")
 surface_material_override/1 = SubResource("StandardMaterial3D_msxit")
 
@@ -476,6 +477,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_b24no")
 surface_material_override/1 = SubResource("StandardMaterial3D_msxit")
 
 [node name="HexRing0" parent="Polyp" index="2"]
+transparency = 1.0
 surface_material_override/0 = SubResource("StandardMaterial3D_b24no")
 surface_material_override/1 = SubResource("StandardMaterial3D_msxit")
 

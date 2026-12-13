@@ -155,14 +155,10 @@ var arm_lowered_left := false # Set to true when arm is raised on Clarity's left
 }
 
 @export var snowflake_long_range_attack_chances = {
-	"TripleShardFanSequence1": .125,
-	"TripleShardFanSequence2": .125,
-	"TripleShardSemicircleSequence1": .125,
-	"TripleShardSemicircleSequence2": .125,
-	"QuadShardFanSequence1": .125,
-	"QuadShardFanSequence2": .125,
-	"QuadShardSemicircleSequence1": .125,
-	"QuadShardSemicircleSequence2": .125,
+	"TripleShardSemicircleSequence1": .25,
+	"TripleShardSemicircleSequence2": .25,
+	"QuadShardSemicircleSequence1": .25,
+	"QuadShardSemicircleSequence2": .25,
 }
 
 @export var snowflake_all_attack_chances = {
@@ -171,14 +167,10 @@ var arm_lowered_left := false # Set to true when arm is raised on Clarity's left
 	"TripleShardSequence1": .15,
 	"QuadShardSequence1": .15,
 	
-	"TripleShardFanSequence1": .05,
-	"TripleShardFanSequence2": .05,
-	"TripleShardSemicircleSequence1": .05,
-	"TripleShardSemicircleSequence2": .05,
-	"QuadShardFanSequence1": .05,
-	"QuadShardFanSequence2": .05,
-	"QuadShardSemicircleSequence1": .05,
-	"QuadShardSemicircleSequence2": .05,
+	"TripleShardSemicircleSequence1": .1,
+	"TripleShardSemicircleSequence2": .1,
+	"QuadShardSemicircleSequence1": .1,
+	"QuadShardSemicircleSequence2": .1,
 }
 
 @export var regen_shards_max_chance := .5 # When all 6 shards are destroyed, this is the chance that the next arm attack will be RegenShards
@@ -773,9 +765,11 @@ func trigger_regen_shards_anims():
 # Called by snowflake anim player at the end of its RegenShards anim
 # JumpShot only occurs after RegenShards if Clarity is circling the icon
 # OR if the ice sprite spawner has just reached its destination
-func trigger_jump_shot_anim():
-	if behav_state == CIRCLE_ICON or (behav_state == CIRCLE_SPAWNER and spawner_max_height_reached):
+func trigger_jump_shot_anim_or_rotate_slow():
+	if !ice_sprite_spawner_spawned or (ice_sprite_spawner_spawned and spawner_max_height_reached):
 		snowflake_anim_player.play("JumpShot")
+	else:
+		trigger_snowflake_rotate_slow()
 
 # Called by snowflake anim player in its JumpShot anim
 func start_arm_and_dress_jump_shot_anims():
