@@ -108,10 +108,10 @@ func _physics_process(delta):
 	# Rise mvmt
 	if !max_height_reached:
 		rising_visuals.position.y += rise_speed * delta
-		if !ring0_active and rising_visuals.position.y >= max_height / 3.0:
+		if !ring0_active and rising_visuals.position.y >= max_height / 6.0:
 			ring0_active = true
 			anim_player.play("ring0_appear")
-		if !ring1_active and rising_visuals.position.y >= max_height * 2.0 / 3.0:
+		if !ring1_active and rising_visuals.position.y >= max_height / 2.0:
 			ring1_active = true
 			anim_player.play("ring1_appear")
 		if !max_height_reached and rising_visuals.position.y >= max_height:

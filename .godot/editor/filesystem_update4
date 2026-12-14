@@ -38,3 +38,4 @@ res://enemies/ice_sprite_spawner.tscn
 res://enemies/snownado.tscn
 res://enemies/x_volcano.tscn
 res://enemies/ice_sprite.tscn
+res://enemies/clarity.gd

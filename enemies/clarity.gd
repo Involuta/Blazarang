@@ -905,7 +905,7 @@ func trigger_snowflake_attack_or_regen_shards():
 	if not ice_sprite_spawner_spawned:
 		ac = snowflake_short_range_attack_chances
 	elif not spawner_exploded:
-		ac = snowflake_long_range_attack_chances
+		ac = snowflake_all_attack_chances #long_range_attack_chances
 	else:
 		ac = snowflake_all_attack_chances
 	
