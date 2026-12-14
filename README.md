@@ -4627,33 +4627,17 @@ Blaze meeting Jab Crab
 Blaze: “What’s up. Wanna spar?”
 Jab Crab: “Sure, I’d love to!”
 X meeting Blaze for the first time
-Setup: X unexpectedly invites Blaze to spar despite the fact that he’s weaker than most other gods in the gym
-(cool line where X identifies that Blaze is the god of black holes)
-Blaze: “H-h-how did you know?”
-X: “The diamond drones are highly sensitive to radiation. They detected Hawking radiation from your body and weapon.”
-Blaze: “Huh…”
-X: “As the god of black holes, you have the potential to become the strongest, but somehow you are weak in every way. If you spar me, you can reach your full potential faster.”
-Blaze: “I appreciate it, X, but how am I going to spar with someone at your level?”
-X: “I won’t use the full extent of my capabilities. I will reduce my maximum output by 60%. I will also telegraph my attacks and give you opportunities to punish them.”
-Blaze: “You’ll still fight me at a full 40?”
-X: “I know you can handle it.”
-Blaze, internally: (does this guy know me better than I know myself?)
+Setup: We see X analyzing several gods with his diamond drones and collecting data on them in a vast array in his realm. The player is stalked by an elusive diamond drone during the beginning of the game. X sees footage of Blazarang. He builds up a reputation as a formidable, possibly top tier fighter. Some time later, X unexpectedly invites Blaze to spar despite the fact that he’s weaker than most other gods in the gym
+In X’s realm:
 Blaze: “Why are you helping me?”
-See X’s villain monologue
-X’s villain monologue
-X: “Right now, my one goal in life is to become Champion of the Universe, but there’s a fundamental problem with that. The way this universe was created is flawed. None of the gods were born with their full power. Most were born weak and feeble, and still are. Defeating them as they are now would be too easy. Until they become strong and learn how to fight, this tournament and the ones after will all be meaningless. I can’t fix what’s already broken, but that won’t stop me from trying. I’ll make the gods as strong as I can. I will train them to become stronger, smarter, and better at fighting, especially the ones with high potential like you, so that you will become your best selves, and destroying you all will be truly meaningful.”
-Notes:
-While X is talking about the gods’ weakness, we see gauntlet soldiers fumbling about while some small gods watch, Grow-a-Gator’s egg, and possibly Elite Gunner looking disappointed
-In Gauntlet Gym 2, there’s a clear power difference compared to Gym 1. Characters frequently mention training with X and talk about how quickly they’re improving thanks to him
-X and Blaze talk about skill trees
-X: (line saying how he’s far from his full potential)
-Blaze: “Really? How far along are you in your skill tree?”
-X: “What’s a skill tree?”
-Blaze: Erm, it’s what I use to upgrade myself. When I get enough experience, I can choose a skill to boost myself permanently.”
-X: “Hmm. Maybe every god has their own system.”
-Blaze: “What’s yours?”
-X: “I won’t tell you.”
-…
+X: “Defeat me, and I’ll tell you.”
+Blaze defeats X
+Blaze: “Why help me?”
+X: “I thought…you’d be fun to fight.”
+Blaze: “...that’s it?”
+X: “You’re an exciting fighter, Blazarang. I enjoyed watching you fight. I wanted to try…fighting you myself.”
+Blaze: “It was all for fun?”
+X: “...everything I do…is for fun.”
 Greg seeing Blackstar for the first time
 Blackstar is talking to Cotu or is occupied with some other task
 Greg is supposed to politely greet Blackstar
