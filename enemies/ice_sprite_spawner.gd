@@ -17,7 +17,8 @@ var exploded := false
 @export var exploded_scale := 18.0
 var current_scale := 1.0
 @export var rise_speed_base := .3
-var rise_speed := rise_speed_base
+# @onready is used so that the inspector value is uesd for rise_speed_base, not the script value
+@onready var rise_speed := rise_speed_base
 @export var rise_speed_boosted := 3.0
 
 # Hexagon vars
@@ -100,6 +101,9 @@ func _ready():
 func _physics_process(delta):
 	# Rotate polyp
 	polyp.rotate_y(delta / 3.0)
+	
+	if Input.is_action_just_pressed("Special"):
+		print(rising_visuals.position.y)
 	
 	# Rise mvmt
 	if !max_height_reached:

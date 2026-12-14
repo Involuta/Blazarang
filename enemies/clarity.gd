@@ -893,7 +893,7 @@ func trigger_snowflake_rotate_slow():
 	if not ice_sprite_spawner_spawned:
 		seg_num = 3
 	elif not spawner_exploded:
-		seg_num = 1
+		seg_num = 3  #1
 	else:
 		seg_num = 3
 	var anim_str = "RotateSlow%dSeg" % seg_num
