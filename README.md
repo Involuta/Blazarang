@@ -1919,7 +1919,7 @@ Consider ax reworks to make it more fun and usable
 Idea: detonating the ax also recalls it, removing the floating ax continuous attack and increasing gameplay momentum (which also fits Cotu’s character more)
 To keep enemy and boss behavior consistent and simple, thick enemy collision layer also deflects (aka detonates) the ax and makes a special sound effect
 
-Issue: if you want to buff (or otherwise reward) yourself, it doesn’t matter how well you respond to your environment (e.g. hitting enemies). The only things that really matter for self-strengthening are your input timing and your attention to your rangs, and since those are independent of any external factors, self-strengthening becomes boring as soon as the player masters the input timing and gets used to the rangs themselves
+Issue: if you want to buff (or otherwise reward) yourself, it doesn’t matter how well you respond to your environment (e.g. hitting enemies). The only things that really matter for self-strengthening are your input timing and your attention to your rangs, and since those are independent of any external factors, self-strengthening becomes boring as soon as the player masters the input timing and gets used to rang mvmt
 Here’s some examples of how great games avoid this issue to help think of ideas:
 Hollow Knight: the only way to heal yourself and use spells is to successfully hit enemies → how well you respond to your environment matters. The way Blazarang works currently is almost like if Hollow Knight allowed you to generate soul by pressing the nail-swing button with consistent timing
 Terraria: when using a boomerang, if you miss your target, you have to wait for the rang to travel its entire path distance and back before you can try to throw it again. If you hit your target, the rang immediately comes back to you and you can throw it again immediately, allowing you to rapidly increase your damage
@@ -1927,14 +1927,20 @@ Idea: stability vs power
 When the rose hits an enemy, it collects “power”. When the rose hits the icon or you touch it, the rose’s accumulated power is deposited into your power bar, which is displayed directly below HP
 Idea: shurikens also collect power after hitting enemies and also deposit it to the icon like the rose does, but the icon doesn’t return to Cotu when shurikens hit it; the shurikens just disappear. To balance this, shurikens are now thrown like basic straight projectiles; press the throw button to consume stability and throw it. If it hits an enemy, it acts like the current shuriken does (it slices through the enemy multiple times)
 Idea: shurikens are affected by gravity slightly, but the forward velocity is so high that it’s not noticeable except in far distances
-Idea: holding the throw-shuriken button charges the shuriken (it spins on Cotu’s finger), and when fully charged, its damage and power collection are doubled
 Idea: holding the throw-shuriken button now charges multiple shurikens simultaneously (up to 3)
 Unlockable Skill
 “Shuriken Multicharge”
 Idea: the player has the option to make shurikens explode at the end of their attack instead of returning to the icon and increasing power
+Shuriken shell idea
+Holding the throw-shuriken button still charges the shuriken (it spins on Cotu’s finger), but when fully charged, it orbits around Cotu in a ring, dealing damage to enemies that touch it
+When 1 or more shurikens are orbiting Cotu, holding the block button (a new input separate from the others) makes the shurikens orbit around Cotu rapidly in a spherical shell. This shell blocks incoming projectiles similar in size to shurikens, but slowly consumes stability over time. The more shurikens are in the shell, the slower the stability is consumed
+Cotu can perform any other action while blocking, but letting go of block will “throw” the shurikens at the crosshair (Cotu won’t use his hands to throw them; they’ll just fly at the crosshair on their own)
+Idea: blocking projectiles generates power. If you throw the shurikens after blocking while you have at least 1 buff active, the buff will be consumed, making the shurikens have double the damage and power collection rate 
 Meeting certain power thresholds (e.g. ⅓ of the bar) unlocks buffs. Segments of the bar (or the entire bar) can be consumed to use special attacks
 Idea: every use of the ax costs a buff
-Rose buffs no longer disappear when catching the rose
+Idea: the ax is the only weapon that can stun
+This greatly increases the depth of Clarity. Clarity can only be staggered by the ax, so the player must choose whether to aim at the snowflake entity or the head. Also, in order to use the ax, the player must gather power by hitting the dress shards, so now there’s incentive to attack the legs directly instead of waiting for the snowflake entity
+Rose buffs (or power in this case) no longer disappear when catching the rose
 This mechanic only encouraged the player to keep a consistent rhythm of throwing and dodging, not responding to the environment or managing stability. Since this isn’t a rhythm game, this mechanic no longer makes sense
 Idea: new stability regeneration
 Self-inflicted stability loss is naturally regenerated after a brief delay as it is currently
@@ -1955,9 +1961,6 @@ Idea: stabilizers have a long cooldown like potion sickness from Terraria
 
 Make Different Game Mechanics Intersect; to create depth, different skills should feel connected
 Vid on Interesting Mechanics vs Depth: https://www.youtube.com/watch?v=Fuf_SpKCYVY
-One of the biggest issues I noticed with Blazarang is that you can only use either the rose or the ax at a time, and they don’t synergize with each other. This limits the player’s creative expression. As the vid above explains, if there are a lot of different game mechanics in a game, but they don’t intersect, the game feels shallow. To combat this problem in Blazarang, try making the rose synergize with or build up to the ax
-Make the ax charged by the rose (this used to be a task but is now just a note on how the rose and ax should be related; if you implemented the idea above where the ax consumes buffs, this should be done)
-Make shurikens contribute to power (this is also a note on how the shurikens should be related to the rest of Cotu’s toolkit; if you implemented the idea above where shurikens collect power, this should be done)
 Mark rework
 Instead of marking an enemy the same way you discord orb an enemy using Zenyatta in Overwatch, marking requires you to aim at an enemy for some time, then press the mark button
 When you want to mark (maybe by pressing mark button once), camera switches to over the shoulder aim mode
@@ -2001,9 +2004,8 @@ Range isn’t fully decided, but it’s definitely less than the roserang’s. P
 Travels through walls
 This should be a feature unique to the chakram and shuriken. Make ax not travel through walls anymore
 Ideas:
-Chakrams deal high damage, but cannot be buffed
-Chakrams are finite. They recharge automatically like consumable abilities in Overwatch or Marvel Rivals. As soon as a chakram recharges, it deals self stability damage, but it costs no stability to throw them. Hold the throw button to autothrow them
-Hitting a stationary ax causes a massive explosion
+Consumes 1 buff to throw
+Deflects medium-sized projectiles (e.g. Clarity shards)
 
 Gauntlet enemies light up like Clarity’s dress shards when you hit them
 Tween their materials’ emission property
@@ -2617,9 +2619,6 @@ Neuro: “AAAAAAGGGHHHHHH! GOD DAMN IT! I HATE ALL OF YOU! I HATE ALL YOU IDIOTS
 At the same time, Neurons chant: “Scroll!” “Scroll!” “Scroll!” “Scroll!”
 Neuro goes from yelling in chest voice to screeching in soprano: “EEAAAAAAAAHHHHHH!!!!!!!”
 Projectile Spammer: Microwave
-Idea: before the fight, you can unlock an endgame-level super powerful upgrade that deflects or destroys projectiles somehow. Undecided if this is done through the icon, one of the rangs, or something else entirely
-Unlockable Skill
-“Dominion”
 Moves and flies around and spams projectiles everywhere
 Wears a camouflage texture that helps it blend in with the background
 Idea: Cotu gets an ability that helps him see the microwave
@@ -3543,7 +3542,7 @@ Blackstar has an ultimate mode that charges naturally over time and is unleashed
 Ultimate mode: Bit Mastery
 Blackstar gains total control over all bits in the realm at once, becoming able to move them anywhere she wishes instead of just recalling them to her
 Cotu must activate and skillfully use an ultimate ability of his own to survive the onslaught
-Idea: Dominion skill, which uses some rang to parry all tiny projectiles around him
+Idea: Dominion skill, which uses some rang to automatically parry all tiny projectiles around him without any player input
 Bit Blast: BS continuously calls bits to her and fires them at you like a machine gun. The only ways to avoid this move are to move laterally very quickly, or deflect the projectiles with a special ability like Dominion (deflecting tiny projectiles using shurikens or maybe the rose)
 Lore/story ideas:
 Each variant of soldiers the gauntlet makes is also called an incarnation
@@ -3971,102 +3970,30 @@ Cotu’s realm is very weak and passive, causing the arena to conform entirely t
 Creation lore
 
 
-Plot Idea 1: Chaos Executes the Gods
-All gods know (or are supposed to know) that an all-powerful being they call Chaos will possess one of them to fight one of the others. Cotu fights other top gods in the universe to prepare them to fight him, and to prepare himself to fight them. As Cotu, he is most likely to be possessed by Chaos. The gods Cotu fights are either selflessly keeping themselves powerful to protect the universe (8164, 3), are unaware that Chaos will possess the strong (mites), or don’t care/have some other motivation to be strong (2)
-Issues with this plot:
-Illogical — Preparing to fight each other is not the only way to deal with the threat of Chaos. The gods can also just stop upgrading themselves, shed their power, or hide it. This is what happened in real life with nuclear weapons: nations destroyed their nukes to prevent catastrophe. Chaos is supposed to represent death, which is inevitable. Chaos in this case is preventable. This reason alone is enough to rework the plot
-Lame — The best course of action for a god’s own survival and others’ is to become weaker, not stronger, which is lame
-Plot Idea 2: Cotu Loses His Power, and Others Try to Stop Him From Getting It Back
-Cotu loses his power somehow and goes on a quest to retrieve it before the next universe tournament
-Other gods either help Cotu or try to stop him
-Issues with this plot:
-Cotu is friends with some of the strongest gods. They would protect him. Even if they aren’t his friends, they have good morals and/or are competitive, so they would ensure that Cotu is given a fair chance to compete. If I make the strongest gods bad guys, that goes against the casual, fun mood I’m going for. This reason alone is enough to rework the plot
-Why do Cotu’s opps take this tournament so seriously? They’re gods, they don’t need the prize(s) to survive. Maybe they’re petty and want to win no matter what, but are there really going to be so many petty gods that they can fill up the first half of the game?
-Plot Idea 3A: Trip to the Gala (labeled 3A to differentiate from 3B, which has major changes)
-Cotu loses his power on purpose to go on vacation with his friends without being bothered by other contenders OR to fight weaker opponents fairly OR to get strong all over again. Cotu trains with others in his weakened form to get strong enough to fight in the exhibition gala, the last big combat event before the next tourney. Throughout the course of the game, he travels to the gala and eventually competes in it
-The gala is a huge fighting competition organized purely for entertainment. Through it, the audience can see their favorite fighters in action again, and in matchups that never happened in the tournament and may never happen in serious competition due to power differences
-Issues with this plot: see issues with Plot Idea 3B
-Plot Idea 3B: Trip to the Gala B
-Same as Plot Idea 3A, but with some major changes
-The general concept is the same: Cotu trains with others in his weakened form to get strong enough to fight in the exhibition gala, the last casual combat event before the next tourney. Throughout the course of the game, he travels to the gala and eventually competes in it
-The triplets don’t travel with Cotu to the gala since they don’t contribute to the narrative
-The player has a limited amount of time, not time+stabilizers, to get to the gala. At the gala, the player can use the remaining time to do practice fights with gods before the real fights
-Stabilizers are no longer a precious resource usable by everyone; they’re a powerful tool exclusive to Cotu, which simplifies lore and eases player comprehension
-(If within scope) Cotu can meet Clarity along the way, and Cotu wants to get Clarity to the gala before she melts so that she can make new friends. The player must now balance getting Clarity to the gala quickly and spending time pre-gala getting stronger. Unbeknownst to Cotu (and the player on the first run), getting Clarity to the gala saves her life
-Issues with Plot Ideas 3A and 3B:
-The gala is a casual competition, and nobody (which includes the player and the fighters) cares about competitions unless the rankings are official
-Plot Idea 3C: Trip to the Gala C
-Same as Plot Idea 3A, but with some major changes
-The general concept is the same: Cotu trains with others in his weakened form to get strong enough to fight in the gala, then eventually competes in it. The primary difference here is that the gala is no longer a casual event; it is one of a select number of galas throughout the universe to qualify for the tournament
-Each gala is filled with an even spread of low to high level fighters like the World Cup (i.e. not all top fighters are in the same qualifier event, otherwise the main tournament would miss out on many of the best fighters and wouldn’t be as interesting to watch). This means the player’s progression in the gala bracket closely resembles a top team’s progression in a World Cup qualifier (e.g. #1 seed fights #16, then #8, then #4, then #2)
-Why is Cotu allowed to fight Blackstar in the same gala? Shouldn’t they be in different galas? Cotu asks this and Blackstar explains that Cotu’s seed position was revoked since he reset his powers
-Why would Blackstar fight in the same gala as Cotu, who might prevent her from reaching the tournament? She knows how fast he improves; shouldn’t she be with easier competition? She explains that it’s for a few reasons. 1: She and the gauntlet believe she should be able to defeat anyone in the universe to deserve to make it to the tournament. No gauntlet member should be afraid of any matchup in the universe; it’s against their courageous culture. If she can’t beat Cotu, she doesn’t deserve to enter the tournament. 2: She recognizes that she’s not improving while every other major god is, which means her chances of winning the tournament are dwindling by the second. If she loses, she doesn’t want to lose in the tournament, in front of the entire universe with a bunch of strangers. She wants to lose in her own home, surrounded by the people she loves (she says this while making eye contact with Cotu).
-I was wondering why I couldn’t get as emotionally invested in the gala as much as UFC fights, and I thought maybe it’s because the gala is unranked. I imagined what it’d be like if a UFC fight were also unranked and realized that I would care about it a lot less, and so would the fighters
-Why is it still called a gala? The gala can still be a name for an official sporting event, e.g. the Golden Gala
-Idea: the tournament was originally called “the tournament” because the creator of the universe only imagined it as a tournament, nothing more. Afterward, the gods agreed that they may add other events to the tournament, so they renamed it to “the gala”
-Gameplay loop:
-The player repeatedly attempts the gala, strategizing while getting further and further every time
-The above loop makes Blazarang sound like a roguelike, but Blazarang also seems close in style to Cuphead in that it’s a boss rush with little player ability variety, so what should the game lean more towards? I want to keep the strategy involved in long-term planning and reward the player for beating a boss in only a few attempts bc it shows the player’s increase in skill, so I’ll keep the roguelike aspect of repeating the gala from the start. However, it’s vital to note that roguelikes work bc they have a lot of gameplay/build variety. Since Blazarang doesn’t have as much variety, make the full run attempts longer so that the player isn’t forced into the same gameplay too much
-You may also feel inspired to make Blazarang feel similar to the gauntlets in Hollow Knight and Sekiro since you like those, but don’t make Blazarang work exactly like that. The gauntlets only work in those games bc you already mastered the bosses beforehand (plus, the gauntlets aren’t the main draw in those games; they’re just bonuses). Instead, give the player time to learn the bosses individually just like in Hollow Knight and Sekiro
-Idea: at the end of each run, you can go into battle memory mode where you can attempt any boss you’ve ever fought across all runs as many times as you want with any of the upgrades you unlocked across all runs, but once you start a new run, you can’t practice anymore
-Issue: making the boss gauntlet the main gameplay route (as opposed to the free play being the main route) won’t be received well since most players (including you) are frustrated by restarting challenging gauntlets over and over again and having to fight the same bosses every time. This is bonus content for masochistic players who want to show mastery—a very small minority of gamers
-Alt idea: to unlock free play mode, you must first reach the gala. This way, the player isn’t tempted to replay the easy bosses too many times before making another run attempt
-Expected progress for the average player:
-Attempt 1: Late Gym 2-Early Central
-Attempt 2: Start of Gala. New bosses encountered due to speed
-Between attempts 2 and 3: practice Gym 2, Central, and early Gala bosses
-Attempt 3: Late Central-Mid Gala. Alternate bosses encountered
-Btwn attempts 3 & 4: practice alternate and/or gala bosses
-Attempt 4: Mid Gala. Either Gauntlet or alternate route(s) used
-Btwn attempts 4 & 5: practice gala bosses
-Attempt 5: Late Gala
-Btwn attempts 5 & 6: practice late gala bosses
-Attempt 6: Win
-Cotu lost his powers due to achieving The Singularity
-Some time after the tournament, Cotu’s passion for growth and fun caused him to achieve an uncontrollable level of power known as the Singularity, which the universe simulation banned. As a result, Jessica reset his powers and warned him not to upgrade himself too far again, otherwise she might have no choice but to delete him. Cotu doesn’t mind the fact that he has to start from the beginning because he likes improving, but his excitement, ambition, and pressure from the upcoming tournament makes him try to get his powers back ASAP, which is why he’s willing to fight X at full strength and enter the void just to get stronger
-Idea: After defeating Blackstar, Cotu is approached by Mike, who wants to fight him. Mike wants to do research on the Singularity and knows that Cotu achieved it
-Singularity is inspired by both a black hole’s singularity (gravitational singularity) and the technological singularity, a concept where self-upgrading AI surpasses human intelligence and control, causing unpredictable changes in civilization
-Who Cotu travels with is kept ambiguous by the fact that the player only sees the current level menu (the catalogue of available fighters at the realm Cotu is currently in), not Cotu’s ship or any other hub world
-The player must still use their time wisely to get as strong as possible before the gala begins, a la Persona 5
-On the trip, gods fight Cotu for various reasons
-Gauntlet loves to train people
-Gauntlet has the added bonus of having a ton of fighters at different skill and power levels who aren’t participating in the gala
-Before the events of the game, X agreed to train Cotu before the gala at Cotu’s request
-When they meet, instead of saying that he’s going to the gala early, X says he’s going to Gauntlet Central early
-Idea: instead of fighting in X’s realm, X meets Cotu at Gauntlet Gym 1. Everyone there is astonished that both Cotu and X are at such a low level gym
-Clarity’s body and realm are autonomous and attack anything that gets near them
-Triplets fight Cotu for fun
-Mites are wild animals that want to spread and conquer in the absence of their queen, who left them with a babysitter who got captured
-Future Blade wants to train
-Angels just want to play catch
-Some want the privilege of fighting the champion
-Some weaker gods are more motivated now that he’s closer to their level
-Cotu goes from gym to gym to get stronger before the gala
-Gym 1: Beginners and Casuals
-Gauntlet Variant 1, the gentle guides
-Jab Crab, an ambitious beginner
-Mite Queen, who fights as a fun hobby
-X, who’s not supposed to be here but trains you
-Idea: X comes if you fight everyone in Gym 1 before moving on to Gym 2
-Mites, wild animals spreading around
-Gym 2: Chaotic Bullies and Ambitious Rising Stars
-Elite Gunner and Sentinel, the cool coaches
-Long Arms, Jab Crab’s no-nonsense coach (?)
-Triplets (if you’re fast enough)
-Idea: X (if you’re fast enough)
-Grow-a-Gator (if you’re too slow)
-Clarity, god of the Great Void
-Gauntlet Central (+ nearby gods): Elite Athletes
-Future Blade, a self-deprecating drag queen
-Candy Cat, the captive sparring partner
-Triplets, who aren’t supposed to be here but help you
-Angels, folks who just want to play catch
-Gala: Championship Contenders
-Flora
-Neuro
-Tempered X
-Blackstar
-Turbo Jester (?)
+Early/midgame events
+In Stage 1, Cotu fights:
+Gauntlet Variant 1
+Jab Crab
+After Stage 1 ends, there’s some downtime before Stage 2 begins
+Cotu immediately goes to X’s realm
+Grow-a-Gator arrives right after Cotu leaves while everyone’s still there
+After reaching Gym 2,
+Gator travels to Gym 2 after massacreing everyone in Gym 1
+In Stage 2, Cotu fights:
+Elite Gunner and Sentinel
+Mites
+Long Arms ← disqualified due to not showing up
+Triplets
+Sometime during Stage 2, Elite Gunner and Sentinel hear about the attack on Gauntlet Gym 1. They warn the others about the terrorist and prepare their defenses. Sentinel suggests rehabilitating Gator while it’s in prison. EG reluctantly relents since it could be a newborn, but insists that someone outside the gauntlet does the rehabilitation, as “the gauntlet doesn’t cater to terrorists.”
+Right as Cotu enters his final Stage 2 fight, Long Arms arrives at Gym 2. He argues with EG and Sentinel about how his DQ is unfair until the conversation is interrupted by Gator’s arrival. LA tells the gauntlet that “this ain’t over yet” before all 3 of them plus everyone else in the gym attack Gator simultaneously
+Cotu defeats his opponent, then Gator instantly kills Cotu’s opponent and becomes Cotu’s new opponent
+Cotu teaches Gator some manners, then shows the gauntlet that Gator’s behaving. The gauntlet agrees and Gator is officially eliminated from the gala
+After Stage 2 ends,
+Cotu can go to Gauntlet Central or fight Clarity (after being expressly warned not to by the gauntlet)
+Cotu offers LA the chance to fight and get eliminated “properly”
+Cotu takes Gator to Gauntlet Central to train
+Cotu trains with Future Blade and optionally Candy Cat
+Endgame events
 Blackstar and Cotu’s fate
 After winning the gala, Cotu and Blackstar have a heart-to-heart. After accepting defeat, Blackstar finally lets go of her ambition and self-pressure, which causes her to reincarnate.
 Blackstar is trying her hardest not to cry. She tries to stay still and quiet, but fails as tears stream down her face
@@ -4093,173 +4020,49 @@ Idea: after upgrading himself, Cotu has an inner conflict before finding that he
 Sy throws the chakram at a defenseless Cotu before Jessica appears to save Cotu, subdue Sy, and think about what to do next
 Cotu begs Jessica not to change him and tells her he can defeat Sy
 Undecided what happens after
-Issues with this plot:
-Including alternate routes (e.g. mites, Clarity) adds a lot to the game’s scope (Or does it? If the bosses are just selectable from a menu, is there really that big of a difference btwn having the boss on a main route vs an alternate route?)
-Figuring out the best sequence of bosses to fight in order to get to (and win) the gala is a big part of the game, but if I were playing this game, I’d just want to figure out how to defeat the bosses themselves, not how to get to them. The puzzle I’m interested in solving is how to defeat an individual boss, not the route to a boss
-Neil’s issue: having a time limit that ticks down when you attempt a boss punishes the player for doing practice attempts, which feels discouragingly restrictive
-Let’s say your run ends right after you defeat a mid-game boss. Instead of being rewarded with new bosses, you have to defeat all the required early and mid game bosses again. Yes, you can explore a new early-game route, but if the player has already explored all alternate routes, then they’re just repeating puzzles they’ve already solved at this point
-If the player is currently fighting a boss late in the time limit and is aware that they won’t be able to make it very far beyond this boss, they’ll feel discouraged the entire time they’re fighting the boss and want to reset
-Plot Idea 3D: The Gala
-Same as Plot Idea 3C, but with major changes
-The general concept is the same: Cotu trains with others in his weakened form to get stronger, and the gala is an official event to qualify for the tournament. The primary differences here are 1: there are no non-gala subplots (trapped with mites, trapped with Clarity, Candy Cat’s escape) and 2: all Gauntlet gyms are participating in the gala; every single gym is a qualifier for the next stage. To progress to the next stage, each fighter must defeat a certain number of other fighters
-Idea: reaching the gala unlocks the battle memory system, where you’re able to fight every boss you’ve encountered so far. This way, you can practice against gala bosses even though in a real competition, it wouldn’t make sense for them to practice with you
-Gym 1: Beginners and Casuals
-Gauntlet Variant 1, the gentle guides
-Jab Crab, an ambitious beginner
-X, who’s not supposed to be here but trains you
-Gym 2: Bullies and Ambitious Rising Stars
-Elite Gunner and Sentinel, the cool coaches
-Mites. It’s funny to see a bunch of wild animals training
-Clarity
-Grow-a-Gator, the gym bully
-Triplets (if you’re fast enough)
-Gauntlet Central: Elite Athletes
-Future Blade, a self-deprecating drag queen
-Candy Cat, the captive sparring partner
-Triplets, who aren’t supposed to be here but help you
-Gala: Championship Contenders
-Flora
-Neuro
-Tempered X
-Blackstar
-Turbo Jester (?)
-Issues with this plot:
-No non-gala subplots makes the universe feel lame and small
-Forcing the player to complete previous gyms before entering the gala takes away some player freedom and strategy (do I skip straight to Gauntlet Central to practice against the harder bosses? Or go through the easier bosses to increase my stats?)
-Plot Idea 3E: Lossless Gala
-Same as Plot Idea 3D in that all gyms are part of the gala, but losing is unacceptable, which means if Cotu dies, the game resets him back in time to before he lost just like the vast majority of other video games
-The gauntlet gala specifically takes place in stages: Stage 1 is open to everyone, Stage 2 is open to Stage 1 winners, and the final stage is open to Stage 2 winners
-In Stage 1, Cotu fights:
-Gauntlet Variant 1
-Jab Crab
-After Stage 1 ends, there’s some downtime before Stage 2 begins
-Cotu immediately goes to X’s realm
-Grow-a-Gator arrives right after Cotu leaves while everyone’s still there
-Cotu can either fight Clarity or go to Gym 2, which initiates Stage 2. Cotu can still go to Gym 2 after beating Clarity
-After reaching Gym 2,
-Gator travels to Gym 2 after massacreing everyone in Gym 1
-In Stage 2, Cotu fights:
-Elite Gunner and Sentinel
-Long Arms ← disqualified due to not showing up
-Triplets
-Mites
-Sometime during Stage 2, Elite Gunner and Sentinel hear about the attack on Gym 1. They warn the others about the terrorist and prepare their defenses. Sentinel suggests rehabilitating Gator while it’s in prison. EG reluctantly relents since it could be a newborn, but insists that someone outside the gauntlet does the rehabilitation, as “the gauntlet doesn’t cater to terrorists.”
-Right as Cotu enters his final Stage 2 fight, Long Arms arrives at Gym 2. He argues with EG and Sentinel about how his DQ is unfair until the conversation is interrupted by Gator’s arrival. LA tells the gauntlet that “this ain’t over yet” before all 3 of them plus everyone else in the gym attack Gator simultaneously
-Cotu defeats his opponent, then Gator instantly kills Cotu’s opponent and becomes Cotu’s new opponent
-Cotu teaches Gator some manners, then shows the gauntlet that Gator’s behaving. The gauntlet agrees and Gator is officially eliminated from the gala
-After Stage 2 ends, there’s some downtime before the gala begins
-Cotu offers LA the chance to fight and get eliminated “properly”
-Cotu takes Gator to Gauntlet Central to train
-Cotu trains with Future Blade and optionally Candy Cat
-In the gala, Cotu fights:
-Flora
-Neuro
-Tempered X
-Blackstar
-After the gala, there’s some downtime
-Cotu can fight Microwave to get the Singularity ending
-Plot Idea 3F: Timeless Trip to the Gala
-Same as Plot Idea 3C but without the time limit constraint before the gala begins
-Grow-a-Gator appears in Gym 1 when you defeat a certain # of bosses, then Gym 2 when you defeat a certain # of additional bosses
-Lesser Triplets are in Gym 2 until you defeat a certain # of bosses, then they move to Central
-You decide when the gala begins, but once it starts, you’re locked into an ending route
-If you lose at any point, you get the bad ending
-If you win, you get either the good or Singularity ending
-You’re warned beforehand that you need certain upgrades to defeat certain bosses (e.g. Cotu knows that he needs Dominion to defeat Blackstar)
-Issues with this plot:
-How will the player practice fighting the gala bosses?
-Idea: reaching a boss in the gala unlocks them in free play mode, allowing the player to fight them repeatedly in order to practice
-Plot Idea 4: Nothing (Minimal Plot)
-Cotu trains with others in his weakened form, but only to make himself stronger, not for a competition. As he progresses through the gyms, word spreads that the champion is getting back into fighting, and more and more people flock to the gyms to see him fight. Eventually, he unintentionally gathers a huge following after training at Gauntlet Central, and the Gauntlet organizes an unofficial mock tournament among the gods there just for fun
-Issues with this plot:
-Since the gala’s scheduled according to Cotu’s pace, there’s no longer a time limit, which means there’s no more long-term strategy, overarching anxiety, nor replayability
-Just like with Plot Ideas 3A and 3B, the gala is a casual competition, and nobody (which includes the player and the fighters) cares about competitions unless the rankings are official
-Plot Idea 5: For The Gauntlet
-Cotu retired from fighting after winning the tournament, but gets back into training after learning that Blackstar isn’t resurrecting even after fighting all the strongest gods. He trains with others in his weakened form to get strong enough to challenge her
-There is no gala; the player is simply moving up the gyms to fight stronger opponents and can take their time. Feels more like Cuphead (infinite attempts) than Persona 5 (limited days and energy)
-All gods are training for the tournament. We never see them in competition like in the gala plots
-Gyms have limited capacity (limited realm rooms), so the gala tests gods (maybe forces them to fight?) to know whether they’re qualified for the gym they want to enter OR to kick them out and make room for another god
-Cotu’s motivation isn’t directly told to the player; the player must piece it together with cutscene dialogue. It’s fine for the player to not know Cotu’s motivation for a couple reasons:
-The player can think about their own motivation: beat the game
-On the surface, Cotu’s motivation is simply to have fun since he enjoys himself while fighting
-Gods preparing for the tournament is an allegory for people preparing for Heaven
-Gods frequently stress about their ranking in the tournament
-As Cotu fights people, they learn capital virtues
-Candy Cat fails to learn chastity and remains imprisoned
-Grow-a-Gator learns temperance and befriends Cotu and Future Blade (idea: if you don’t defeat Gator in time, the gauntlet imprisons it)
-Idea: Clarity learns diligence
-Her mind became automatic due to lack of thought, symbolizing how people can become preoccupied with work without thinking about why, which is a spiritual form of sloth
-Maybe she had a foolish dream to fill up the void with snow, then forgot why she wanted to do it? Maybe she thought: “making snow is what I do, so that’s what I’ll do forever”?
-Future Blade learns kindness (from Flora)
-X learns patience
-Blackstar learns humility (she doesn’t need to resurrect to feel fulfilled in life)
-Cotu is charity
-Neuro learns nothing and is trapped and punished
-Cotu represents the 3 theological virtues
-Faith: Cotu is friends with Dev
-Hope: Cotu has hope that Blackstar will resurrect, that others will improve, and that Dev has good plans for him
-Love: Cotu starts training again to help Blackstar and loves himself
-The Gauntlet represents the 4 cardinal virtues
-Fortitude: Gauntlet Variant 1 fights no matter how outclassed they are. The gauntlet overall is made of brave warriors
-Prudence: Elite Gunner and Sentinel strategize and manage the chaos. The gauntlet overall constantly researches combat and technology
-Justice: Gauntlet Central imprisons Candy Cat for his crimes. The gauntlet overall doesn’t tolerate combat outside of realm rooms
-Temperance: the gauntlet overall is serious and just trains instead of having fun
-Some characters are chill and just want to have fun, embodying the good vibes of Heaven
-Jab Crab shows humility and kindness (knowing that he’s weak but fighting just because he’s passionate about it)
-Triplets show healthy friendship and brotherhood
-Mite Queen is laid back, and it’s humorous to have an army of mites fighting in a gym
-Turbo Jester is purely for fun
-Idea: Cotu must defeat himself at the end of the game. It turns out the reason why he removed his powers was because they were corrupting his soul, turning it into a black hole
-Issues with this plot:
-Since there’s no gala, there’s no longer a time limit, which means there’s no more long-term strategy, overarching anxiety, nor replayability
-Counterpoint: the lack of repetition may be a good thing. Blazarang is closer in style to Cuphead in that it’s a boss rush with little player ability variety. The repetitive gameplay structure of progressing through the gala is more reminiscent of roguelikes like Slay the Spire, Risk of Rain 2, Enter the Gungeon, etc. However, these games work bc they have a lot of gameplay/build variety. Also, the continuous gauntlet (where you have to start from the beginning when you lose) also only works in Hollow Knight and Sekiro bc the games make you fight the bosses individually in the world first, and the gauntlets aren’t the main draw in those games
-This feels more serious than Blazarang should be; it’s about a bunch of gods hanging out and competing for fun, so why is Blackstar’s ascension taken so seriously?
-Counterpoint: just because Blackstar’s ascension is the main goal doesn’t mean it’s a serious matter
-Without the gala, we don’t get to see competitive characters’ competitive sides (Blackstar, X, Future Blade) and casual characters’ conflict with them (Cotu, Triplets, Flora)
-Plot Idea 6: The Universal Gala
+Plot Idea 1: The Second Tournament
 Different gods and organizations (e.g. the gauntlet, Mike) host their own galas, which are qualifier competitions for the universal tournament
 Idea: Mike’s gala circuit is more like a robotics competition than an MMA competition
-Cotu’s journey: gauntlet training-only gym → gauntlet gala qualifier → gauntlet gala at Gauntlet Central → universal tournament
+Cotu’s journey: gauntlet circuit stage 1 → gauntlet circuit stage 2 → gauntlet gala at Gauntlet Central → universal tournament
 Note: when referring to the universal tournament, people say “the tournament” when only the current tournament is in conversation, but say “T1” and “T2” when both tournaments are in conversation
 Cotu can participate in both ranked and unranked fights. If Cotu dies in a ranked fight, the game resets him back in time to before he lost. If Cotu dies in an unranked fight, the game continues time as normal
-Gym 1: Low-Level Gauntlet, Training-Only
-All matches are unranked. Used by beginners and hobbyists
-The player can fight anyone at the gym at any time
+Gym 1: Gauntlet Circuit Stage 1
+All matches are ranked except for Gauntlet Variant 1, which is the tutorial
 Gauntlet Variant 1
 Jab Crab
-Mite Queen
+Quaddies
 X meets Cotu at Gym 1 to accelerate Cotu’s growth. X then leaves to participate in a different gala circuit while Cotu leaves Gym 1 as well
 Meanwhile, Grow-a-gator arrives at Gym 1
-Before entering the next stage of competition, the player can choose to fight gods in their actual realms
-Which non-participating gods should be available at this point? Maybe everyone except angels and demons? 
-Gym 2: Gauntlet Gala Qualifier
+Gym 2: Gauntlet Circuit Stage 2
 Between matches, the player rests in a hub room where they have different options
 The player can fight in a ranked match to progress the story. After winning a ranked match, the opponent in the “ranked match option” changes. After going through all opponents, the player wins the competition and can move on to the next area
+The player can also fight any non-participant for practice
+Ranked opponents
 Long Arms
-Boss 2
-Boss 3
+Mites
+???
 Why only 3 total? The min number of people you can fight in order to win a national sambo or judo tournament is 3
-The player can practice with non-participants, e.g. Elite Gunner and Sentinel
+Unranked opponents
+Elite Gunner and Sentinel
 The player can practice with the Triplets, members of his corner who met up with him here and travel with him afterward. They’re essentially his training dummies
 After the qualifier ends, Grow-a-gator attacks and Cotu tames it
-Before the next stage of competition begins, the player can choose to fight gods in their actual realms OR fight non-participating gods at Gauntlet Central during the downtime before the gala begins
+The player can choose to fight Clarity before Gauntlet Central, or go straight to Gauntlet Central
 Gym 3: The Gauntlet Gala at Gauntlet Central
-Same hub room system as Gym 2
-Same ranked match system as Gym 2
+Same hub room, ranked, and unranked system as Gym 2
+Ranked opponents
 Future Blade
+??? (demons?)
 Flora
-Boss 3
-Boss 4
+Neuro
 Why not just 3? The gauntlet gala circuit is huge
-Same unranked match system as Gym 2. The player has the option to fight gods at Gauntlet Central they didn’t fight during downtime
+Unranked opponents
 Candy Cat
 Same Triplets corner as Gym 2
-Player has one last chance to fight gods in their actual realms
 The Universal Tournament
 Hub room only contains the ranked matches and the corner
-Ranked opponents:
-Turbo Jester (?)
-Neuro
+Ranked opponents
+Mike
+Draconyx
 Tempered X
 Blackstar
 Fun fact: 4 opponents may seem like a low number to you, but it’s common in top level sports tournaments. In Olympic wrestling, a wrestler only needs to beat 4 opponents in a single-elimination tournament bracket to win the gold medal. Same goes for Olympic boxing (4 or 5 opponents depending on your seed and the total # of fighters in your weight class). In the NBA playoffs, a team only needs to beat 4 other teams to win the championship (although the team has to win a best of 7 against each opponent). The World Cup requires 8 wins though
@@ -4270,7 +4073,7 @@ Cotu tells Dev that he has fun fighting, but questions whether the tournament is
 It makes sense that Cotu’s feeling empty after his win since his one goal in life has been accomplished. Deep down, he doubts that other people can understand how he feels since they are still pursuing the championship
 His emptiness also matches the emptiness of a black hole. Black holes always want more but are never filled
 Cotu does have fun fighting and being with others, but to him, they’re not so much deeply fulfilling and satisfying for his purpose and more like distractions. Every time a distraction ends, Cotu is led back into existential turmoil
-Cotu tells Dev about what others think about their purpose in life
+Cotu prays to Dev to attempt to tell him about what others think about their purpose in life
 X is simple minded. He understands that this universe is shallow and that his only purpose is to fight until the end of time. He accepts this fully since fighting is the only thing he wants to do
 Cotu’s glad that X is satisfied with just this. Cotu feels like something’s missing, but he doesn’t know what
 Pilot gets scared thinking too much about his purpose, but as long as he’s there for his brothers, he feels secure
@@ -4278,44 +4081,35 @@ Cotu tells Dev that he completely understands Pilot’s POV. “I get it. It’s
 Greg doesn’t see the issue. Who cares what your purpose is? Just do what you wanna do
 Cotu: “Ah, Greg. Ignorance is bliss, right? Then again, it’s gotta feel a lot better than…thinking about things like this. All the time… Heh, I might’ve underestimated Greg. He may just be the smartest of us all.”
 No name wants to figure out how to talk
-All 3 brothers also want to find their realm
-Cotu: “I think that might be what I need. A goal to work towards. Now that I’ve won the first tournament, I just need something else to work towards. But what could be bigger than that?” “...Why am I thinking bigger? Being the most powerful god in the universe is already a lot to ask, hehe. I guess there’s nowhere to go but down.”
 Cotu never had this discussion with the gauntlet. He always thought they were too busy to have a sit down like this. “Besides, it’s obvious what they want in life. All they want to do is be the best. I could see them getting the belt and defending it till the end of time. But they’ll have to get through me first.”
-These existential doubts are what caused Cotu to upgrade his powers after T1. He kept pushing and pushing until he finally reached the singularity, forcing Jessica to reset his post-T1 memories and reset his powers
+These existential doubts are what caused Cotu to upgrade his powers right before he was supposed to fight Blackstar in T1. He kept pushing and pushing until he finally reached the singularity, forcing Jessica to reset his memories and powers
 Idea: Cotu hid in his realm while he upgraded himself relentlessly. When he reached the singularity, Jessica intervened before he could unleash his power into the universe. She entered his realm, reset his powers, and started tinkering with his memories. When she started doing so, she used AI deepfake technology to send a message to the universe as Cotu to tell everyone that everything’s okay and Cotu’s been on hiatus just resting in his realm on vacation
 After resetting his powers and erasing his memory of reaching/using the singularity, Jessica told Cotu to never do that again or else she’ll have to delete him
 This origin story is why Cotu now perpetuates the lie that he went on vacation after the tournament
-Good ending events:
-Cotu takes his own advice (that he gave Blackstar) and decides that the skills available to him in his current upgrade tree are enough, and he doesn’t need power and success to be happy
-Maybe Jessica appears and tells him that he passed her test
-Singularity ending events:
-At some point, Jessica explains that Dev left and didn’t hear any of Cotu’s prayers, but she heard everything
-Cotu gives into temptation and attempts to reach the singularity
-His friends attempt to intervene, but Jessica appears and freezes Cotu
-She explains that she deleted his post-T1 memories and removed his powers because he reached the singularity, which nearly crashed the universe simulation. She gives his friends one last chance to say goodbye to him before she deletes him forever, but Mike appears
-Mike asks Jessica if it’s possible to keep Cotu in the universe so long as he’s contained, and she agrees since Mike is a robot like her (Pilot: “aren’t we all, kind of robots? We’re all programs running on a computer-”)
-The player, now playing as Singularity Cotu, fights Mike
-Post-fight events undecided
-Plot Idea 7: The First Tournament
+For endings, see Endgame Events above
+Plot Idea 2: The First Tournament
 In all the other plots, Cotu was already the champion, so the player is working towards a goal that the main character has already completed, so there’s little importance to it. This gave the plot a more chill vibe, but the characters and setting befit a hype plot, not a chill one. This is Blazarang, not Stardew Valley. If we don’t know what’s going to happen next, then everything suddenly becomes brand new and exciting
-Another reason for this plot being better is that it emphasizes the extreme newness instead of kind of sitting in the middle btwn having an established status quo and total anarchy. Think about it this way; stories typically start in 1 of 2 ways: a well-established status quo that affirms the difficulty of the challenge the protagonist must face (e.g. “the Dark Lord has reigned unchallenged for the past 100 years”) or a complete lack of a status quo that gives way to rampant discovery and chaos (e.g. several contestants being introduced to a death game). Since the other plots took place in the second tourney, the characters had a general sense about each other and the universe, but there’s wasn’t enough history to make any solid conclusions just yet, so people were generally gonna be more on the fence about how things are compared to the very first tourney or a tourney several years after the birth of the universe. The plot taking place in T1 capitalizes on the chaos, excitement, and anticipation of learning how people measure up against each other for the first time
-“But Cotu’s real goal is to get back to his old strength!” So why is he participating in the tournament then? He must want to compete, but not that much since he already won. That’s LAME
-“But Cotu’s being tempted to fight by the Singularity!” Let’s say the player is aware of this the entire time. Then there’s an existential psychological dread in the background of all the fights that distracts us from the action. I want to be fully invested in the task at hand. OR if Sy’s influence is kept a secret from the player until the end, then all the player knows when Cotu fights is that he’s interested in fighting, but not that much, and there’s no communicated explanation for the interest. That’s LAME
-Blaze already knows X, the Triplets, and the Gauntlet since they trained together. There was some multi-week or multi-month long training period before the start of the tourney
+Another reason for this plot being better is that it emphasizes the extreme newness instead of kind of sitting in the middle btwn having an established status quo and total anarchy. Think about it this way; stories typically start in 1 of 2 ways: a well-established status quo that affirms the difficulty of the challenge the protagonist must face (e.g. “the Dark Lord has reigned unchallenged for the past 100 years”) or a complete lack of a status quo that gives way to rampant discovery and chaos (e.g. several contestants being introduced to a death game). Since the other plots take place in the second tourney, the status quo is somewhere in between the two extremes, which means those plots don’t take full advantage of the emotional extremes each scenario provides. In T2 plots, the characters have some general sense about each other and the universe, but there’s not quite enough history to make any solid comparisons just yet, so people are generally more on the fence about things compared to the very first tourney or a tourney several years after the birth of the universe. The plot taking place in T1 capitalizes on the chaos, excitement, and anticipation of learning how people measure up against each other for the first time, as well as the arms race for power as gods quickly rise in strength
+“But Cotu’s real goal is to get back to his old strength!” So why is he participating in the tournament then? He doesn’t need the tourney to get stronger. He must want to compete, but not that much since he already won. That’s LAME
+“But Cotu’s being tempted to fight by the Singularity!” The Singularity doesn’t need him to win the tourney; it just needs him to get stronger. So why participate in the tourney at all? Sure, he needs to work his way up the power hierarchy to level up optimally, but that won’t necessarily happen perfectly through the tournament’s structure. Optimally, Cotu should choose his sparring partners himself according to his needs. The tournament is an optional side goal he already completed, and that’s LAME
+Counterarguments to the above points:
+In the UFC, we know what each fighter is capable of and their fight history
+Rebuttal: that history can be made during the first tourney
+Blaze already knows X and the Gauntlet since they trained together. There was some multi-week training period before the start of the tourney
 The game opens either some time before the first tourney fight or immediately after Blaze’s first fight
 Blaze can participate in both ranked and unranked fights. If Blaze dies in a ranked fight, the game resets him back in time to before he lost. If Blaze dies in an unranked fight, the game continues time as normal
 Reworks of plot scenarios from Plot Idea 6 and 3E:
-Since I want Blaze to fight Tempered X in the tournament, X will no longer lose the first tourney shockingly early. He’s simply very competitive and especially hated losing to Blaze in training sessions
-Grow-a-Gator still appears and attacks Gauntlet Gym 1, which is also where the opening of the game takes place, but the second attack where the player actually fights it takes place at a Jessica-made tournament venue and not another Gauntlet gym
+Since I want Blaze to fight Tempered X in the tournament, X will no longer lose the first tourney shockingly early. He fights Blaze purely because he thinks Blaze would be fun to fight
+Grow-a-Gator still appears and attacks Gauntlet Gym 1, which is also where the opening of the game takes place
 Clarity still exists and is still a threat that Blaze can challenge
-Candy Cat is still in prison by the time Blaze meets it, but its imprisonment takes place before the tournament. Since it was disqualified, its true strength is unknown
-Idea: Draconix is the one who subdued Candy Cat, demonstrating his strength
+Candy Cat is still in prison by the time Blaze meets it, but its imprisonment takes place before/during the tournament. Since it was disqualified, its true strength is unknown
+Idea: Draconyx is the one who subdued Candy Cat, demonstrating his strength
 Why not X? Because X’s primary feat is having the fastest average fight time, shown through both training fights and in the tourney
 Neuro still appears in the game, but instead of gaining motivation by watching T1 from inside the Brain, it watched gods train during the training period. Neuro participates in the tourney despite having barely any training time whatsoever
 Gods think that Neuro didn’t train with others on purpose to hide its abilities, and Neuro plays into the rumors
 New characters, plots, and storylines
 The player sees the gauntlet’s latest incarnations slowly become more obsessed, insecure, and antisocial until they finally culminate with Blackstar
-Draconix now appears in the game as an elite fighter on the same level as Neuro and X
+Draconyx now appears in the game as an elite fighter on the same level as X
 Character interactions that are the same regardless of plot
 Cotu chatting with Jab Crab
 Cotu: “Are you a newborn?”
@@ -4323,9 +4117,9 @@ Jack: “Kinda, yeah. I was born in the middle of the tournament, not after. I d
 Cotu: “Ah, so did you watch my fights?”
 Jack: “Of course! I’ve watched all your fights! I even watched recordings from before I was born.”
 Cotu: “Am I your favorite?”
-Jack: “Erm, no, sorry. I’m a hardcore Draconix fan. But you’re definitely in my top 5!”
-Cotu: “Draconix, huh? Typical. You’re not still upset I beat the brakes off him, are ya?”
-Jack: “*sigh* I’m still a little sad about that, but it was worth it. It’s in my top 2 Draconix fights of all time!”
+Jack: “Erm, no, sorry. I’m a hardcore Draconyx fan. But you’re definitely in my top 5!”
+Cotu: “Draconyx, huh? Typical. You’re not still upset I beat the brakes off him, are ya?”
+Jack: “*sigh* I’m still a little sad about that, but it was worth it. It’s in my top 2 Draconyx fights of all time!”
 Cotu: “Hmph. We sure did put on a show. I miss that big fella. Hope I run into him sometime in this circuit.”
 Jack: “He’ll kick your ass in the rematch, just you wait!”
 Cotu: “Heh. We’ll see.”
@@ -4334,7 +4128,7 @@ Guy A explains how every Gauntlet member returns to the soul of the Gauntlet whe
 Player can ask: “Does the thought of nonexistence not scare you?”
 Guy A: “Nonexistence? That’s not what happens. We’re just sleeping, that’s all.”
 Guy B: “I’m not scared one bit. Actually, the thought of returning to the soul of the gauntlet makes me…really happy. Don’t know why.”
-Guy C: “But sitting in there won’t win us a championship!” The guys chuckle. “Somebody’s gotta come outside and do the work for us!” The guys laugh again. “It’s a good thing our descendants are doing us proud.”
+Guy C: “But sitting in there won’t win us a championship!” The guys chuckle. “Somebody’s gotta come out and do the work for us!” The guys laugh again. “It’s a good thing our kids are doing us proud.”
 Guy B: “Yeah, and whatever they do next, we’ll be there with them, every step of the way….If they choose to share that with us.”
 Guy A: “Heh, why wouldn’t they?”
 Brief awkward silence. Maybe Guy C shrugs
@@ -4345,53 +4139,51 @@ We see a compilation of Blackstar training and getting hurt. The camera focuses 
 Blackstar winces
 97: “Are you tired?”
 Blackstar: “...I’m-”
-97, passive-aggressively: “If you are, that’s fine. Just be aware that you lack the stamina necessary to fight at the top level.”
+97, passive-aggressively: “If you are, that’s fine. Just don’t expect to have the stamina necessary to fight at the top level.”
 Blackstar: “...”
 97, sternly: “What’s wrong?”
 Blackstar: “...nothing, um-”
 97: “You asked me to train you. You asked me to make you a warrior who can fight at the highest level. You asked me to push you until you reincarnate, and as we can both see, that hasn’t happened yet. You asked for this.”
 Blackstar looks away ashamed
 97, calmly: “If you disagree with my teaching methods, then replace me.”
-Blackstar: “n-no!”
-97 turns her back to Blackstar and talks behind her over her shoulder. “I have no problem with it. It’s up to you to decide who’s best for you. You’re gauntlet incarnate, after all.”
-Blackstar: “I-...I need you, 97. You’re the only one who pushes me like this. You, you understand how much w-work I need to do. N-no one else is willing to do what you do. No one else is willing…to…”
+Blackstar: “N-no! I-I don’t want to replace you.”
+97 turns her back to Blackstar and talks behind her over her shoulder. “I would have no problem with it. It’s up to you to decide who’s best for you. You’re gauntlet incarnate, after all.”
+Blackstar: “I…please don’t leave me, 97. You’re the only one who pushes me this hard. You, you understand how much w-work I need to do. You understand what it takes to become champion. N-no one else is willing to do what you do. No one else is willing to-”
 97 turns back towards Blackstar. “I agree with you. This is what makes us elite.”
-97 turns her head away from Blackstar out into the distance. “We gauntlet variants aren’t born with the powers the other elite gods have. We have to make up for the difference in power with hard work and strategy. And most importantly, we need practice, and real practice requires pain. After all, pain is the best teacher.”
-Blackstar: “...exactly.”
-97 expresses approval in some subtle way. 97 turns and kneels down to meet Blackstar’s eyes. Solemnly: “You are what the gauntlet needs, Blackstar. You carry the legacy of our people in your hands, and you will carry us to victory. I will do everything in my power to make you the best fighter in the universe…or I will make you reincarnate into someone who is.”
+97 turns her head away from Blackstar out into the distance. “We gauntlet variants aren’t born with the powers the other elite gods have. We have to make up for the difference in power with effort, strategy, and discipline. And above all, we need practice, and real practice requires pain. After all, pain is the best teacher.”
+Blackstar: “...yeah.”
+97 expresses approval in some subtle way. 97 turns and kneels down to meet Blackstar’s eyes. Solemnly: “You are what the gauntlet needs, Blackstar. You carry the legacy of our people in your hands, and you will carry us to victory. I will do everything in my power to make you become the best fighter in the universe…or I will force you to reincarnate into someone who is.”
 Blackstar looks stressed, but resolved
 Bonus Lore:
 98 is considered a shocking failure. He nearly lost the tournament to a fighter he should have mopped the floor with. The immense shame caused him to reincarnate immediately
 EG and Sentinel scolding a troublemaker/sore loser and hating books
 Loser argues with gauntlet staff and the winner
 Sentinel obliterates Loser
-EG, loudly and sternly: “Since some people refuse to listen, we’ll go over the rules ONE MORE TIME. 1: Don’t be a sore loser. 2: No violence outside a realm room (Sentinel: unless we’re the ones doing it). And finally: No. BOOKS.”
+EG, loudly and sternly: “Since some people in here refuse to listen, we’ll go over the rules ONE MORE TIME. Rule #1: Don’t be a sore loser. Rule #2: No violence outside a realm room (Sentinel: unless we’re the ones doing it). And finally: No. BOOKS.”
 EG points her gun at Pilot’s book and blasts it. No name pulls him out of the way. She and other gauntlet staff unload countless shots into the book. Pilot cowers in fear.
-EG: “Books are degenerate time wasters that force a sedentary lifestyle. They have no place in our gym. If we see ANYONE break these rules again, it’s immediate execution. Are we clear? Just say yes!”
+EG: “Books are degenerate time wasters that lull their victims into a sedentary lifestyle. They have no place in our gym. If we see ANYONE break these rules again, it’s immediate execution. Are we clear? Just say yes!”
 Everyone: “Yes!!!”
 EG: “Dismissed.”
-Idea: Suspicious commentary on Draconix vs Pink Sparkle Princess (PSP)
+Idea: Suspicious commentary on Draconyx vs Pink Sparkle Princess (PSP)
 Jon Anik: “A spectacular fight from the winner. Let’s take a look at the replay.”
-Daniel Cormier: “Watch how quickly he takes the back, gets on top, and starts going absolutely wild on her. He does a great job hitting from the back fast and hard, not giving her any room to breathe.”
-Michael Bisping: “Yes, and that is in no small part due to his size, which proved to be too much for her to handle. And then right here, bam! He gets that big long sword, and plows right through her and finishes her. What a thrust. Fantastic work, all around.”
-Joe Rogan: “And look at that technique! The way he slides it in! Everybody’s been saying that all he’s got is his size and his girth, but tonight, he’s proven that he’s skilled enough to use that girth wisely.”
+Daniel Cormier: “Watch how quickly he takes the back, gets on top, and starts going absolutely wild on her. He does a great job smothering her, not giving her any room to breathe.”
+Michael Bisping: “Yes, and that is in no small part due to his size, which proved to be too much for her to handle. And here, he pulls out his sword and starts hitting her from the back, fast and hard. And then right here, bam! He takes that big long sword, and plows right through her and finishes her. What a thrust. Fantastic work, all around.”
+Joe Rogan: “And look at that technique! The way he rams it in! Everybody’s been saying that all he’s got is his size and his girth, but tonight, he’s proven that he’s skilled enough to use that girth wisely.”
 Anik: “It certainly was an impressive display of physical dominance, one Pink Sparkle Princess won’t soon forget. She seems to be taking the loss well, all things considered.”
 Cut to PSP smiling stupidly and slumped over. Future Blade is confused looking at her
-Rogan: “I’m here with the winner. Draconix, what’s your take on what went down?”
-Draconix: “Princess, she’s a great fighter. I have nothing but respect for her and her team. Uhm, but once I got that dominant position, I knew I could wear her out, and that’s what I did. Once I felt like she was done, I took my sword and shot right up the middle. Again, all love to her, she did great, but things happened to go my way tonight.”
-Rogan: “You were ferocious tonight. You know, I think you could literally hear PSP screaming in pain at some points in the fight, if we can get that on replay.”
-Sound bite of cutting into flesh, Draconix groaning and breathing heavily, and PSP moaning loudly, but it doesn’t really sound like she’s in pain
+Rogan: “I’m here with the winner. Draconyx, what’s your take on what went down?”
+Draconyx: “Princess, uh, she’s a great fighter. I have nothing but respect for her and her team. Uhm, but once I got that dominant position, I knew I could wear her out, and that’s what I did. Once I felt like she was done, I took my sword and shot right up the middle. Again, all love to her, she did great, but things happened to go my way tonight.”
+Rogan: “You were absolutely ferocious tonight. You know, I think you could literally hear PSP screaming in pain at some points in the fight, if we can get that on replay.”
+Sound bite of cutting into flesh, Draconyx groaning and breathing heavily, and PSP moaning loudly, but it doesn’t really sound like she’s in pain
 Bisping: “Oof, that sounded like she’s in a lot of pain. Wishing her a speedy recovery.”
 Rogan: “Congratulations again on the win. Give it up for Big D!”
-Anik: “And that concludes tonight’s broadcast, but not our analysis of Draconix’s fight footage, which will continue all the way until the morning.”
+Anik: “And that concludes this fight’s broadcast, but not our analysis of Draconyx’s fight footage, which will continue all night long.”
 Rogan: “I could spend hours watching him fight over and over again. It’s so satisfying.”
-Later, PSP shyly asks Draconix if he wants to spar with her
-Draconix: “There’s no need to be shy, Princess. I’ll spar you anytime.”
+Later, PSP shyly asks Draconyx if he wants to spar with her
+Draconyx: “There’s no need to be shy, Princess. I’ll spar you anytime.”
 PSP: “O-oh, th-thanks…”
 Idea: Sean Strickland god overhears Future Blade and his friends gossiping about him and starts beef
 After fighting FB, Sean god becomes friends with him because he respects him as a fighter
-FB gossipped about him to tick him off on purpose so that they could fight without FB having to ask to spar Sean god himself
-Idea: Sean god figured out that FB ticked him off on purpose seeing how happy FB was during the fight, but doesn’t want to tell FB so that keeps thinking he wasn’t caught
 Greg and X meeting for the first time
 Cotu comes back from a respawn with X waiting on the ship with Greg. Cotu is excited to see them together and is curious to know how they feel about each other
 Greg wants to impress X because he looks up to him
@@ -4448,14 +4240,14 @@ Greg: “What the-bro-OH MY”
 Pilot: *subtly sarcastically* “Wow! Amazing play, no name!”
 No name: *starts laughing*
 …
-Greg and Pilot picking up drinks from Flower Clerk
-Greg wants to get with Flower Clerk but has no experience talking to girls. A small part of him is aware that he has a much better chance at getting with someone than no name and Pilot, so he’s also doing it for them
+Greg and Pilot picking up drinks from Flora
+Greg wants to get with Flora but has no experience talking to girls. A small part of him is aware that he has a much better chance at getting with someone than no name and Pilot, so he’s also doing it for them
 On a deeper level, Greg sometimes feels like he’s the older brother to Pilot and no name since he’s the only one who can both move and talk, so it’s his job to take care of them and set a good example for them. This could also explain his ego, as he wants to inspire confidence in his brothers
-Pilot wants to save Greg and Flower Clerk from an awkward situation
-Greg: *smoothly* “Flowers. I like flowers. One of, ah, my favorite things in the universe, yeah.”
-Clerk: *energetically* “I’m glad you like ‘em! You can probably guess what I think about them, huh!”
+Pilot wants to save Greg and Flora from an awkward situation
+Greg: *smoothly* “Flowers. I like flowers.
+Flora: *energetically* “I’m glad you like ‘em! You can probably guess what I think about them, huh!”
 Greg: “Yeah I can.”
-Clerk: “Ahaha...”
+Flora: “Ahaha...”
 Greg: *smiling stupidly* “...”
 Greg: “So uh…you doing anything later this week or…” *as he speaks, he slowly falls through the floor*
 Greg then appears on the ship and falls right in front of Cotu while speaking. No name is laughing hard while Cotu is standing in shock.
@@ -4469,14 +4261,14 @@ Greg is mostly disappointed because he wanted a relationship, but a part of him 
 Pilot: “But hey, don’t worry about it! Now you have some experience for next time.”
 Meanwhile: Greg starts to lie down into a starfish pose. Once he’s fully in this pose, it’s possible to walk over Greg as he no longer has physical collision
 Greg: *sadly* *sigh* “That is an excellent point, my friend. There’s always next time.” *stares wistfully at the ceiling*
-Greg and Pilot dealing with invasive mites after the player failed to beat the mites on the first try
+Greg and Pilot dealing with annoying mites at the gym
 Greg is tweaking
 Pilot is trying to hold himself together
 Fade from black
 Greg finishes violently dispatching a landmite
-Greg: *breathing heavily* “...Mites all over the ship…”
+Greg: *breathing heavily* “...Mites all over the gym…”
 Greg: “You’ll be one of them, sooner or later…*sniff*” he says, staring at a tiny egg
-Pilot: *timidly* “Umm, Greg? I-if you have the time, there’s a few more mites…on the hull…”
+Pilot: *timidly* “Umm, Greg? I-if you have the time, there’s a few more mites…in the back…”
 Greg exhales with steamy breath, revealing his fangs
 Fade to black
 The player arrives on the ship, which is now covered in blood and silk. There’s a trail of blood leading to Greg’s room
@@ -4636,8 +4428,9 @@ Blaze: “Why help me?”
 X: “I thought…you’d be fun to fight.”
 Blaze: “...that’s it?”
 X: “You’re an exciting fighter, Blazarang. I enjoyed watching you fight. I wanted to try…fighting you myself.”
-Blaze: “It was all for fun?”
-X: “...everything I do…is for fun.”
+X warns Blaze about their next fight
+X: “If we meet again as opponents in the tournament, I won’t be fighting for fun. I’ll be fighting to win.”
+…
 Greg seeing Blackstar for the first time
 Blackstar is talking to Cotu or is occupied with some other task
 Greg is supposed to politely greet Blackstar
@@ -4652,7 +4445,7 @@ Pilot wants to know more about Cotu
 Pilot: “Cotu, what’s your goal in life?”
 Cotu: “Heh, we’re getting deep right off the bat.”
 Pilot: “Sorry, am I going too fast?”
-Cotu: “Nah you’re good. I like it fast.”
+Cotu: “Nah you’re good. I prefer it this way.”
 Pilot looks relieved
 Cotu: “My goal in life…is to get stronger. That’s all.”
 Pilot: “Oh. Um…don’t you get stronger all the time?”
@@ -4693,129 +4486,6 @@ Pilot nods. “I just think…if you keep moving on to new things, will anything
 [Pilot realizes just how negative he’s really being; he’s arguing against the concept of joy itself]
 [Cotu forgives him since these are realistic thoughts; the future is long, and it’s scary to think about what could happen to their minds]
 [Pilot confesses his insecurity/jealousy of seeing the people around him, e.g. Cotu, X, and Greg, get new powers while he stays the same]
-Idea: Greg and Jester discussing magic
-Greg wants to learn about magic to help him and his brothers become competitively viable in future 
-Jester’s teaching Greg because she’s passionate about magic (and maybe she likes him)
-Greg: “You said magic isn’t something you know, it’s something you feel. It doesn’t follow any sort of real logic, other than being based on humor.”
-Jester: “Uh huh.”
-Greg: “So then,” he gestures to the laboratory experiments and spreadsheets, “what’s with all the sciency stuff? If magic works like how you said, how do we run experiments on it?”
-Jester: “Oh Gregory, my nestled naivete, that’s the joke! It doesn’t make a lick of sense! And that’s what causes the magic!”
-Greg: “Wait, hold on.”
-Greg does performative hand gestures throughout the following that intensify with his confusion
-Greg: “So…magic doesn’t follow logic.”
-Jester sillily nods
-Greg: “So we use logic to do magic ironically,”
-Jester sillily nods
-Greg’s voice becomes louder and increasingly concerned and confused.  “which is the humor that powers the magic,”
-Jester sillily nods more
-Greg: “but that means we’re still using logic, to directly, indirectly, do the magic.”
-Jester’s silly nods intensify
-Greg: “So magic does follow logic, but…what?! What?!”
-An explosion forms behind Greg’s head and he falls dramatically to the floor
-Jester looks down to see if he’s ok
-Greg lies still for a little while
-Greg: “...wait…I think I get it now…”
-Jester blinks expectantly
-Greg slowly rises to his feet
-Greg: “Magic…is just a bunch of BULLSHIT!”
-Greg violently rips his head off, revealing a minigun on his neck stump. He then spins around and shoots all of the beakers and minor magical artifacts in the room with perfect accuracy with only his neck. While he’s shooting, Jester ducks down and grabs her hat. Greg then grabs the gun with his hands and throws it at a huge mystical artifact on the opposite end of the room. The gun passes straight through it and plays a fart with reverb sound effect when it does. A bouquet of flowers spouts from Greg’s head stump, then the flowers fall down revealing a new head
-Greg breathes heavily as he touches his face and looks around the lab
-Jester is in disbelief
-Idea: Jester’s true form is introduced
-Jester’s just trying to be funny
-Jester: “Alright Greg, how do you think today went?”
-Greg: “Awful.”
-Jester: “ENGH! Wrong!”
-Greg: “W-what? What do you mean wrong? I didn’t cast a single friggin’ spell the whole day.”
-Jester: “It’s part of the process, bub. You can only cast a spell the right way after doing it every single wrong way.”
-Greg glances up and left: “...Really?”
-Jester: “No. Ya stink.” Greg covers his face in shame. “But wat da hell are we supposed to do about it?”
-Greg: “Okay damn…well, same stuff tomorrow?”
-Jester: “Ehh, depends on what the magic wants. Anyway whaddaya still doin’ here? Scram, ya walking lollipop, before I start to lick ya. BLEHHH” She starts whipping her tongue back and forth
-Greg: “Yo chill, I’m going. See ya.”
-Jester goes back to her room and transforms into Tripty. There’s a mirror in the room showing her reflection, but she doesn’t look at it
-Tripty leans her back to the wall and puts a hand on her forehead. “*long sigh*...before I start to” Her hand slowly slides down her face. “...why did I say that shit…”
-Tripty slides down the wall and sits against the corner. “I wouldn’t be surprised if he doesn’t show up tomorrow.”
-The next day, Greg shows up
-Tripty, internally: I could get away with saying some crazy stuff as Jester…should I push my luck?
-Jester: “Salutations, slimeball. Ready for some action?”
-Greg: “Oh you bet I am. Let’s freaking go.”
-Tripty: It kinda scares me that I’m getting away with this so easily.
-Idea: Greg meets Jester’s true form
-Jester is tired and doesn’t want to maintain her funny form, but doesn’t want Greg to see her in her true form because she thinks her true form is cringe and unfunny
-Greg likes to make new friends, so he wants to befriend Tripty, but he’s also wary that she could be an intruder
-Greg is unusually early for his session with Jester and shows up unannounced. He’s surprised to see a stranger in the lab
-Greg: “Huh?”
-Tripty’s voice cracks: “Wah!”
-Greg stares at her inquisitively. “oh sup. Have we…met before?”
-Tripty: “NO.”
-Greg stares blankly for a moment, then snaps back into his relaxed confidence. “Then hey, I’m Greg. I help out around the lab. It’s nice to meet ya.” He extends his hand.
-Tripty looks at his hand, confused whether it’s an open hand or closed fist. She cautiously pats it.
-Greg: “How ‘bout you?”
-Tripty glances around and backs away slowly, accelerating a bit over time. “Errr…I choose to remain anonymous. In fact, pretend I was never he-ugh-” she bumps into a desk, causing her to fold forward clumsily in shock and make a funny noise
-Greg chuckles lightly and raises an eyebrow condescendingly. “So what are you, a thief?”
-Tripty: “NO. No I’m not.”
-Greg’s expression turns skeptical.
-Tripty: “I’m, uhhhhh…an assistant! I’m Jester’s lab assistant!”
-Greg: “I thought I was her lab assistant.”
-Tripty: “I’m her other lab assistant!”
-Greg: “Oh. So you know magic too?”
-Tripty: “Obviously!”
-Greg: “Cast a spell then.”
-Tripty is visibly worried since she hasn’t cast a spell outside of her Jester form in a very long time (or maybe ever). She tries to concentrate magic between her hands, but gets winded and breaks form.
-Greg crosses his arms and narrows his gaze. “Having trouble?”
-Tripty: “I’m-I’m just rusty, give me a second!” She starts fidgeting and shifting around, trying to find any shred of magic and failing miserably. Her expression brightens subtly as she comes up with an idea. She approaches Greg and reaches into the air in front of him, pretending to cast a spell. She’s embarrassed and blushing and internally begs that Greg is fooled
-Greg looks down at her hand, then around the room. “Did something happen? I didn’t see.”
-Tripty looks up at Greg and stares at his face. She’s closer to him than she’s ever been before as Tripty. “Umm…I cast…the friendship spell! It makes the target friends with the caster, even if they don’t know each other at all!”
-Greg is really confused. “So…we’re friends now?”
-Tripty: “YES…and that’s why, I will run away and you won’t tell anyone I was here!”
-Greg: “...okay?”
-Tripty: “CONFIRMED!” She clumsily sprints out of the room.
-Greg sits down on a lab stool and calmly ponders.
-Shortly thereafter, Jester comes bouncing in.
-Jester: “Gregory! Whaddaya sitting still for? I don’t pay you nothing to do nothing!”
-Greg: “Boss, someone broke into the lab just now.”
-Jester: “Eh? That’s not possible. No one gets into the lab without my permission.”
-Greg: “Oh, so…you actually have another lab assistant?”
-Jester: “Of course I do! Whaddaya think happens when you’re not here? In fact, one of them should have ended her shift just now. You might’ve seen a stupid mopey-looking loser stupidhead stumble her way out.”
-Greg: “Hey, that’s no way to talk about your lab assistant.”
-Jester: “Ah don’t worry, I’d never talk about you that way.”
-Greg: “That doesn’t change-” Greg looks down and to the left for a moment, confused. “That doesn’t change the fact that-”
-Jester: “Enough yapping, bum. We got bigger fish to filet.”
-Issue: Greg betraying Tripty comes off as mean since we’re supposed to like Tripty
-Idea: Jester tries to gauge Greg’s feelings about her
-Tripty thinks Jester is obtrusive and obnoxious and that everyone secretly hates her but tolerates her because she’s powerful. She wants to know if Greg thinks this way, but is too shy to ask him directly, so she dances around the subject while slowly inching towards the real question
-Greg genuinely likes Jester as she is and defends her. He still thinks Tripty is a lab assistant
-
-
-(Not a conversation) People’s opinions on the tournament championship
-The source of Microwave’s power is gambling: at the start of every fight Microwave is in, there is an extremely low (maybe ~1 in 10000) chance for a critical error to occur, causing it to become helpless and weak for about 50 seconds
-In the championship fight, Mike got a critical error and Blaze destroyed Mike
-Blaze thought it’d be cool to be the champion, and thought it was infeasible to beat Mike in a real fight anyway
-Blaze agrees with X; since Mike’s power comes from gambling and Mike lost the gamble, Blaze technically won fairly
-Cotu fights Mike after the tournament for one or more reasons:
-Eventually, it’s not enough for Cotu to just be the champion in name. Cotu wants to prove to himself that he is the strongest in the universe by defeating Mike at its strongest
-This doesn’t feel very in-character for a person who just wanted to be called Cotu because it seemed cool, or just got upgrades for the sake of getting them and not to defeat others
-Cotu feels bad for beating Mike unfairly and feels like he didn’t earn his title, so he punishes himself by allowing Mike to kill him several times. OR if the player wins within a few tries, Cotu feels bad for not giving Mike a real fight
-This would explain why Cotu requests the Microwave at the beginning of the game
-Mike outwardly hates Blaze for taking advantage of the critical error, but is secretly understanding. The hate is just a source of motivation and power
-Greg, Pilot, and no name all think what Blaze did was reasonable since beating Mike is impossible
-X dislikes Mike for rejecting the weakest part of itself, as a person is composed of all of their parts, not just their best parts. In X’s opinion, Blaze won the fight fairly
-This fits X’s character; he’s made up of several different parts and 2 different forms (that we see), and he cherishes all of them by using them to their highest potential
-Clarity doesn’t respect Blaze for dodging the fight; she personally would have fought Mike at its strongest for honor’s sake
-She has a sense of pride, dignity, and elegance represented by her symmetrical forms
-She’s only alive for short intervals at a time, so she wants to make the most out of every interaction she gets with others
-Microwave meeting the strongest mortal
-Mortal: “God of War….Can you hear me?
-Microwave: “CAN I? WATCH YOUR WORDS. I CAN HEAR THE BLOOD SLOSHING IN YOUR BODY, MORTAL. I CAN SEE IT FLOW THROUGH YOUR ARTERIES. THERE IS NOTHING YOU CAN HIDE FROM ME”
-Mortal: “If that’s true, what am I thinking?”
-Microwave draws several weapons on the mortal. “TELL ME WHAT YOU ARE THINKING, OR I WILL KILL YOU.”
-…
-Microwave meeting the dark revenger, a god who wants to torment Cotu
-Revenger: “You hate the champion, just as I do.”
-Microwave: “COTU IS ONE OF THE MOST SKILLED WARRIORS IN THE UNIVERSE, AND A MORALLY ADEQUATE PERSON. IF I DESPISE HIM VICIOUSLY, HOW DO YOU THINK I FEEL ABOUT USELESS SCUM LIKE YOU?”
-Revenger: “...”
-Microwave: “YOU DESERVE TO DIE, BUT YOU’RE NOT WORTH A SINGLE ONE OF MY BULLETS.” *leaves*
 Blazar vs Blackstar during the tournament (just an idea)
 Blaze is plummeting towards the ground and Blackstar is chasing him
 Blaze uses the last of his weapons except one knife, and Blackstar parries them all and closes the distance to him
@@ -4963,30 +4633,6 @@ Gods were meant to be good, but Jessica, being an unreliable AI, messed that up 
 Stability
 Gods naturally produce stability from their icons
 Only their own stability is compatible with their body, they can’t use others’ stability
-Magic
-Inspired by the idea that some people are just funnier than others. In a lot of fiction with a magic system, some people just have higher potential for it than others
-Also inspired by the debate of whether your sense of humor can be improved or if there’s nothing you can do to change it, just like magic in many stories
-Explains why Greg and the Jester are the best magic users in the story
-Seer
-Interesting concept so I wanted to include some dialogue involving them, but they will most likely be unused since they create logic holes: can’t the Seer speak for no name by interpreting his future actions? And can’t the Seer immediately tell the team where to go to find the best deals on helping Pilot move and no name communicate? And can’t the Seer tell Cotu exactly how to win in every tournament?
-Cotu talking to the Seer in his closet
-Cotu wants to make sure Seer is okay
-Seer wants to feel and think about as little as possible
-Cotu: *knocks on Seer’s door* “Hi. I’m sorry if I’m overstimulating you, but are you sure you’re okay in there? I just want to make sure you’re not feeling lonely or uncomfortable. At the very least, I can get you a bigger closet.”
-Seer: *quickly whispers* “The smaller the better. The darker the better. Quieter’s better. Thanks for worrying but you are overstimulating. If you’re not here to ask about the future, don’t talk at all, please. This closet is fantastic. Thank you for it.”
-Cotu: “Understood. I’m sorry.”
-Seer: “You’ve been very kind to me, giving me this room. You’re the only one I trust with my power. Rest assured, I will answer any question you have about the future. I would request that you not ask for anything harmful, but I know you would never do that.”
-Cotu: “...Thanks.”
-Cotu asking Seer questions about the future
-Why doesn’t no name use weapons?
-Cotu: “This question’s about another person, but, surely it’s not too intrusive.”
-Seer: “...In the event that he gets separated from you and his brothers, he wants to be able to defend himself. He hates being a burden, you see.”
-Cotu: “...perhaps I was too intrusive. I’ll only ask questions about myself from now on.”
-What is no name’s real name?
-Seer: “I’ll keep that a surprise.”
-Cotu: “Does he want to keep it a secret?”
-Seer: “No. But one day, everyone will know his name.”
-Can you speak for no name?
 
 Extra/Possible Feature Creep Content
 Icon Hoverboard
