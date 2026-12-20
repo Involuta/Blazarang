@@ -739,13 +739,14 @@ func set_look_state(new_state: LOOK_STATE):
 		t.tween_property(self, "current_walk_speed", max_walk_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
 		t.tween_property(self, "current_max_turn_speed", max_turn_speed, 0.12).from(0.0).set_ease(Tween.EASE_IN)
 	elif new_state == LOOK_STATE.TARGET_BODY_FULL_ROTATION:
+		current_max_turn_speed = max_turn_speed + .6
 		# If spawner has spawned but not exploded yet, shoot at the spawner visuals
 		if ice_sprite_spawner_spawned and !spawner_exploded:
 			target = ice_sprite_spawner_inst_visuals
 	elif new_state == LOOK_STATE.STOP:
 		var t = get_tree().create_tween().set_parallel()
 		t.tween_property(self, "current_walk_speed", 0.0, 1.0).set_ease(Tween.EASE_IN)
-		t.tween_property(self, "current_max_turn_speed", 0.0, 1.0).set_ease(Tween.EASE_OUT)
+		t.tween_property(self, "current_max_turn_speed", 0.004, 1.0).set_ease(Tween.EASE_OUT)
 
 func wait_lowered_left():
 	# Now, when snowflake segments are reached, a lowered-left attack will be chosen
@@ -905,7 +906,7 @@ func trigger_snowflake_attack_or_regen_shards():
 	if not ice_sprite_spawner_spawned:
 		ac = snowflake_short_range_attack_chances
 	elif not spawner_exploded:
-		ac = snowflake_short_attack_chances #long_range_attack_chances
+		ac = snowflake_short_range_attack_chances #long_range_attack_chances
 	else:
 		ac = snowflake_all_attack_chances
 	
@@ -1022,7 +1023,7 @@ func spawn_ice_sprite_spawner():
 	var inst = ice_sprite_spawner.instantiate()
 	level.add_child.call_deferred(inst)
 	await inst.tree_entered
-	inst.global_position = arm_shard_mesh.global_position
+	inst.global_position = arm_tip_pt.global_position
 	inst.global_position.y = min_y_pos
 	#blizzard_center = inst
 	# Wait for ice sprite spawner visuals to get referenceable
