@@ -472,7 +472,7 @@ Questions for Playtesters
 
 
 Polish List
-Change jump anim + mvmt so that the soul acts as a platform that accelerates upward for a bit, then disappears, launching Cotu into the air. Also make it last 2 secs
+Add UI icon or crosshair to show how close to the center of the screen a target needs to be in order for homing instant rethrow to target it (like what Soldier 76’s ultimate does)
 Add input buffering (e.g. if you press attack during a dodge, you’ll attack immediately after the dodge)
 Frostbite effect text (like a mini version of DESTABILIZED)
 Cotu grounded main anims
@@ -1887,7 +1887,7 @@ Anim tree checks whether super charge time > min super charge time to know wheth
 Make Icon emit particles continuously on full charge
 Make Icon flash with light and explode with particles on release
 
-Current task
+Current task (on hold until Cotu’s abilities are overhauled)
 Snowflake Boss: Comet/Clarity
 See Blazarang Long Tasks
 
@@ -1908,12 +1908,12 @@ When not aiming, make the roserang’s petal parallel to the surface Cotu’s st
 Prompt: when the roserang is thrown and Cotu isn’t aiming, adjust the roserang’s upward/downward trajectory so that the roserang’s petal path is parallel to the surface beneath Cotu (instead of just always horizontal)
 Prompt 2: now only make the roserang’s petal path parallel to the surface beneath Cotu if Cotu’s standing on the ground. If he’s in the air, make the path flat → turns out the AI already did it this way for some reason
 
-Add UI icon or crosshair to show how close to the center of the screen a target needs to be in order for homing instant rethrow to target it (like what Soldier 76’s ultimate does)
-
+Current task
 Reconsider whether the player should be able to restabilize during the invincibility period after destabilization
 Currently, if the player destabilizes, there’s absolutely no skill involved in restabilizing. If you use a stabilizer during the invincibility period, you’re right back to normal. Wouldn’t it be more thrilling and challenging if the player had to wait until they were vulnerable again before being able to use a stabilizer?
 I still like the idea of being able to use a stabilizer while you’re still stable in order to become invincible temporarily (e.g. during a grab), but wouldn’t it be confusing or nonsensical to the player if the stabilizer was usable all the time except that brief period right after destabilization?
 If you use a stabilizer while you’re still stable, you’re briefly invincible AND your next attack is boosted greatly like Royal Knight’s Resolve from Elden Ring. Perhaps make the damage boost an unlockable skill
+Idea: stabilizers have a long cooldown like potion sickness from Terraria
 
 Consider ax reworks to make it more fun and usable
 Idea: detonating the ax also recalls it, removing the floating ax continuous attack and increasing gameplay momentum (which also fits Cotu’s character more)
@@ -1957,10 +1957,10 @@ Targeting method is configurable
 Breadth-first search: only target enemies within autotarget_range of the initial hit site
 Depth-first search: for every hit, target the closest enemy within autotarget_range of that hit
 
-Idea: stabilizers have a long cooldown like potion sickness from Terraria
+Idea: Introduce builds like in Elden Ring to increase replayability
+People can spec into stats to boost certain parts of Cotu (e.g. health, rang damage/range/speed, projectile count, cooldown shortening, movement, etc.)
 
 Make Different Game Mechanics Intersect; to create depth, different skills should feel connected
-Vid on Interesting Mechanics vs Depth: https://www.youtube.com/watch?v=Fuf_SpKCYVY
 Mark rework
 Instead of marking an enemy the same way you discord orb an enemy using Zenyatta in Overwatch, marking requires you to aim at an enemy for some time, then press the mark button
 When you want to mark (maybe by pressing mark button once), camera switches to over the shoulder aim mode
@@ -2006,6 +2006,13 @@ This should be a feature unique to the chakram and shuriken. Make ax not travel 
 Ideas:
 Consumes 1 buff to throw
 Deflects medium-sized projectiles (e.g. Clarity shards)
+
+Redesign Cotu’s Visuals
+Aboriginal Australians
+
+
+Cotu’s throwing arm has levitating “tattoos” that resemble aboriginal body markings
+Idea: the tattoos correspond to Cotu’s power; more of the tattoos appear down Cotu’s arm as the power increases. A horizontal band appears for every active buff (i.e. power meter section if you decide not to add buffs)
 
 Gauntlet enemies light up like Clarity’s dress shards when you hit them
 Tween their materials’ emission property
@@ -2618,7 +2625,8 @@ Neurons around them: “Hmm. I’m awake.” “Hmm. I’m awake.” “Hmm.” 
 Neuro: “AAAAAAGGGHHHHHH! GOD DAMN IT! I HATE ALL OF YOU! I HATE ALL YOU IDIOTS! I HAVE A DREAM, AND ALL YOU WANT TO DO IS-”
 At the same time, Neurons chant: “Scroll!” “Scroll!” “Scroll!” “Scroll!”
 Neuro goes from yelling in chest voice to screeching in soprano: “EEAAAAAAAAHHHHHH!!!!!!!”
-Projectile Spammer: Microwave
+
+Projectile Spammer Boss: Microwave
 Moves and flies around and spams projectiles everywhere
 Wears a camouflage texture that helps it blend in with the background
 Idea: Cotu gets an ability that helps him see the microwave
@@ -2633,6 +2641,13 @@ Jet Strafing Run: jet flies into low altitude and shoots bullets downward and fo
 Jet Bombing Run: same as strafing run, but jet fires 1 big missile or 2 smaller missiles downward instead of bullets. Occurs just as frequently as strafing run
 Jet Cluster Bomb: jet stays in high altitude and drops cluster bombs in a wide area centered at the target. Occurs less frequently than strafing run and bombing run
 Attacks that don’t come from the microwave itself are telegraphed by voice lines that are decipherable only if the player has a decrypter
+Voice lines are spoken in Gibberlink. To generate them…
+Go to gbrl.ai
+Switch the model (click arrows to the side of the circle icon) until the model’s description is “...”
+Click Create
+Enter the text you want the model to say in the greeting message box
+Click Start button
+To make the model say something else, go to the top right and click the Pencil/Paper icon
 Napalm: airstrike creates a line of burning ground across the arena that fades after a long while
 “Request received; preparing napalm airstrike.”
 “Request received; readying napalm.”
@@ -2719,29 +2734,20 @@ HOW MANY VESSELS OF YOURS MUST I DESTROY BEFORE I AM SATISFIED?
 BRING ME ANOTHER VESSEL.
 Do you understand now? Just how helpless I felt when you exploited me? Die a thousand more deaths and maybe you will.
 You disgust me.
-Upon first defeat
-I know that my hatred for you is irrational. In the tournament, you did what anyone reasonable would do…against me. But, I can’t bring myself to forgive you, and I don’t want to try. Cotu, for as long as I live, I…will never…stop…hating you…
-Cotu: [violently destroys microwave]
-Cotu: [staring apprehensively into space] Then, as long as you live…I’ll always be remembered…by the strongest in the universe. See you on the ship, partner.
-Microwave: See you, champion.
-After killing Cotu, after Cotu has killed microwave:
 What a disappointment.
 Surely this isn’t your best.
 I hope you’re not insulting me by holding back.
 Don’t waste my time.
 This can’t be your best.
 Rough day?
-(If there has only been 1 win so far): I know that victory wasn’t a fluke.
 Idea: player gets to see microwave motivating its army and explaining that the reason why they are so powerful is that they hate Blazar
 “DEATH IS NOT REMOTELY ENOUGH. WE MUST HUMILIATE HIM. WE MUST CRUSH HIS SPIRIT AS HE CRUSHED OURS. AND TO SUCCEED, WE NEED MORE POWER”
 “THE MERE THOUGHT OF HIS EXISTENCE OVERLOADS OUR CIRCUITS WITH FURY”
 “HIS VERY EXISTENCE IS A DIRECT INSULT TO US. WE MUST PUNISH IT IN FULL”
 “A TRAVESTY TO GODHOOD. THE MOST UNDESERVING OF IMMORTALITY IN THE UNIVERSE”
-Alt personality/character idea: good guy Mike
-Mike isn’t the rank 2 fighter, Blackstar is. Mike is 3 or lower. This way, Blackstar is motivated to defeat Cotu instead of Mike, and BS will see Mike as a future threat instead of the current goal
-Blackstar and Mike help each other train; Blackstar wants to reincarnate, and Mike wants to test his army’s war tactics and iterate on his technology. Blackstar sees that Mike gets stronger after every training session, meanwhile Blackstar stays the same. This, along with Cotu’s progress, put immense pressure and despair on Blackstar
 Lore/Story ideas:
 Holds the record for most significant strikes landed and most significant strikes landed per minute
+Blackstar and Mike help each other train; Blackstar wants to reincarnate, and Mike wants to iterate on its technology and war tactics. Blackstar sees that Mike gets stronger after every training session, meanwhile Blackstar stays the same. This, along with other competitors’ progress, put immense pressure and despair on Blackstar
 
 Endless Buffs
 Icon-given buffs that continue being applied beyond Cotu’s limit of 3
@@ -2749,18 +2755,6 @@ Damage (rang’s damage increases slightly every time)
 Invincibility (there’s a new timer variable; every time the rang hits the icon, this timer’s length increases. The next time Cotu gets hit, he keeps all his buffs, but he takes no damage and the timer starts. While the timer’s running, Cotu is invincible. When the timer runs out, Cotu is vulnerable again and loses all his buffs)
 
 Gauntlet Arena Track
-
-Create and Test Intermission
-Cotu chooses 1 of 3 level buffs
-For X, 5 items appear:
-3 Supermoves
-1 requires precise positioning and little to no dodging
-1 requires a balance of good positioning and dodging (and dodge directions)
-1 requires 1 or 2 very precise dodges
-2 level buffs
-X will gain both Permabuffs and will choose 1 of the 3 Supermoves. X will use a Supermove, but only once
-Cotu can ban 1 buff xor 1 supermove choice for free
-Cotu can ban a 2nd buff xor supermove choice in exchange for an item
 
 Realm of Golden Tides
 Inhabited by a starfish that floats and sinks with the golden gas tides that fill the realm
@@ -2781,24 +2775,7 @@ Big humanoid enemies
 Long limbs
 Wear crests on their heads
 
-Microwave
-Eventually, Cotu gets the option to receive items halfway through a level/boss fight with the benefit of the effect being enhanced
-+50% damage → +100% damage
-Stabilize → Stabilize + 5 seconds of invincibility
-Chaos damage → Double chaos damage
-Speaks with Gibberlink
-Go to gbrl.ai
-Switch the model (click arrows to the side of the circle icon) until the model’s description is “...”
-Click Create
-Enter the text you want the model to say in the greeting message box
-Click Start button
-To make the model say something else, go to the top right and click the Pencil/Paper icon
-
-Fridge
-Eventually, Cotu gets the option to store a lot of extra items inside a fridge for safekeeping
-When taken out of a fridge, an item isn’t as strong as it is when made fresh from the microwave
-
-Triplets Boss
+Goofy Boss: Triplets
 Gauntlet Central boss; a weaker version of them can be fought at Gauntlet Central 2 (no random summons from Pilot and no magic from Greg)
 Close friends of Cotu from the tournament
 3 stickmen made out of an unknown seemingly indestructible material
@@ -3006,7 +2983,7 @@ Greg didn’t take the tournament as seriously as Pilot, causing friction betwee
 No name is passionate about fighting and wants to become elite (i.e. enter the gala), but he’s also passionate because he feels insecure about holding his brothers back since he can’t use magic or portals
 No name used to be subservient to his brothers (mainly Pilot since he was bossy) because he had no voice. After Pilot and Greg worked out their differences, no name gained the freedom to think for himself and self-actualized. He realized he was genuinely passionate about fighting and became the brothers’ leader. He communicates to his brothers mainly by doing some vague gesture that the brothers miraculously interpret correctly every time
 
-Jab Crab aka Jack Boss (just an idea)
+Boxing Boss: Jab Crab (aka Jack)
 Heavily armored lobster with 2 big claws attached by long extendable/retractable tube arms (think of Claw Man, your My Hero Academia OC)
 Idea: his icon floats in front of his forward eye (left eye if he’s in orthodox stance, right eye if southpaw) and telegraphs his attacks by rotating, changing in size, and brightening
 
@@ -3042,6 +3019,8 @@ Inspired by MMA fighters
 Reference: Alex Pereira vs Khalil Rountree
 Lore/story ideas:
 Coached by Long Arms, a huge bully who talks like Sean Strickland
+Voice sounds like a softer, politer version of Sonic the Hedgehog
+Rarely uses hints of Maine slang, e.g. wicked (translation: awesome), friggin, bub (translation: man or woman)
 Has some level of realm control. Cotu comments that realm control is extremely rare and difficult, so this is impressive for a beginner and shows he has high potential
 
 Jab Crab’s Goofy Friend
@@ -3057,7 +3036,7 @@ Convo idea:
 Cotu: “You up for a spar?”
 GF: “Absolutely not. Please don’t hit me, I beg you.”
 
-Long Arms
+Idea: Long Arms Boss
 Ball/polyhedron with extremely big and long arms with huge tri-finger claws with glowing dots in the palms. Legs are 2 short stubby legs or 4 crab-like legs. Has a huge eye in the center
 Fights by standing at a distance and holding its claws out in front of you, ready to catch your attacks or strike
 Inspired by Conor McGregor holding out his open hands to control his opponent’s hands (great examples in his fight vs Eddie Alvarez)
@@ -3067,29 +3046,6 @@ While training Jab Crab, Long Arms calls him Jack, referencing Sean Strickland t
 Idea: he’s actually around the strength of a Gauntlet 2 boss, but he rides a dragon in Gauntlet Central to fight at their level
 Lore/Story Ideas
 Convo with Jack about how Jack’s lucky to be a grower, not a shower. LA is talking about Jack’s arms, which are retractable unlike LA’s. LA has to figure out where to put his arms when they’re not being used
-
-RPG Boss (just an idea)
-Special gamemode where it’s a turn-based RPG that looks like Mother/Earthbound
-You cannot dodge
-You are not invisible; the enemy attacks your body instead of your soul
-When the enemy attacks, you can move around freely, but moving slowly drains stability
-Holding down a directional input ticks up a timer from 0. Every time the timer reaches a certain interval (e.g. .5 seconds), 1 stability is lost and the timer resets. When a directional input isn’t being held, the timer keeps its current value
-Your turn options:
-Attack
-Throw Roserang: deals damage and removes roserang from your inventory for 1 turn. Returns on the turn afterward with enhanced damage.
-Throw Axrang: deals damage and removes axrang from your inventory for 1 turn. On the next turn, you can Recall Axrang.
-Recall Axrang (only available if axrang is thrown): return axrang to your inventory with enhanced damage.
-Act
-Stand Still: replenish ___ stability.
-Your passive actions:
-At the end of your turn, gain ___ stability.
-Enemy’s passive actions:
-
-
-
-Alt RPG Boss (just an idea)
-Special gamemode where it’s a turn-based RPG that looks like Mother/Earthbound
-Same as above RPG boss idea but each one of your weapons is a member of your party
 
 
 Mad Scientist Electricity Boss (just an idea)
@@ -3126,18 +3082,7 @@ Ball is fuzzy and divided into shell pieces
 Idea: sometimes pulses colors like snail parasite worms that pulse colors to attract birds. This pulsing attracts flying demons that live in the realm. The arm grabs hold of a demon and infects it with a worm to control it. 2 worms now pulse on the demon’s head when it’s about to attack
 Can sometimes walk around; the player then fights the legs as it walks around and tries to stomp on them
 
-Hype Boss
-Upon first meeting:
-“Champion of the Universe! Draw your weapon!”
-Cotu: *draws weapon*
-“I, _____, will save the Universe from your tyranny!”
-Cotu: “Good. I like your confidence.”
-During phase 1:
-Cotu: “Have you sparred with the other top contenders?”
-“Ha! There would be no point if I cannot defeat you.”
-Cotu: “...”
-
-Phoenix Fire Dancer Boss
+Fire Boss: Phoenix Dancer
 Tall and feminine with a bird face and undecided eyes. Dark red body with brighter red and orange highlights. Covered in sharp bits that resemble feathers and flames. Looks like a mix between a Hawaiian fire dancer and hula dancer. She should give the viewer the sense that Hawaiian dancers are trying to depict her
 Wields one or more fire staves OR scythes that look like bird heads
 Early sketches:
@@ -3337,7 +3282,7 @@ When threatened, a handsome CEO appears to defend them
 Appears in Gauntlet Central
 Frenemy of The Chosen One
 
-Boss: Tempered X
+Ultimate Rival Boss: Tempered X
 Pre-fight quote: “Tell me, Cotu…Can you read me?”
 Face is modeled after a T or Y shape instead of an X
 Soul is a plus sign with pointed tips and with the top segment (the one facing away from the target) removed, i.e. a T whose stalk is as long as the branches. Soul faces in the direction X wants to attack in
@@ -3412,19 +3357,6 @@ Inspired by Georges St-Pierre’s signature superman to low kick combo. X uses a
 Ultraman: as X does his usual attacks, his head suddenly starts emitting strange blue particles. A few attacks later, he leaps very high into the air and as he rises, his head glows brilliantly bright. When he reaches the apex of the leap, his face flashes and a 2D effect is emitted. He then dives to the floor and punches like a Superman. If he’s hit with the ax in between the time he hits the apex of his leap and when he hits the ground, he is staggered
 Near-end attacks:
 Solar Flare: undecided (X creates a giant whip?)
-Lore/Story Ideas:
-X accepts defeat with strength and anger
-X: “Cotu.”
-Cotu looks at him. They embrace.
-X: “You fought an excellent fight. You have my respect.”
-Cotu: “Same to you. You really had my work cut out for me.” They embrace. “No hard feelings?”
-X: “No. I did everything within my power to win and still lost. You were simply the better fighter. I have no choice but to accept that.” He sounds bitter, but restrained.
-Cotu: “...so what’s next for you?”
-X: “More training and more planning. But before then,” Cotu looks intrigued. “the trio asked me to help them search for their realm. I had nothing better to do, so I obliged.”
-Cotu: I was planning to take time to myself to clear my mind, but I predict that traveling with them will do exactly the opposite.”
-Cotu: “Yet you’re going anyway.”
-X: “Correct, because you’re coming too.”
-Cotu: “Wha-I didn’t sign up for this.”
 
 4 Boss: The Edge
 SFX and music are periodically muffled/unmuffled and pitch shifted
@@ -3457,7 +3389,7 @@ If you fail this quicktime event, the fight continues for a little before you ge
 Alt idea: gameplay is the same as the original concept, but arena is patrolled by a small white slug or snail and the heavens send dark leviathans instead of divine light and hands. Also slug/snail itself doesn’t attack
 Lore: no one has ever beaten The Edge except for Microwave
 
-Boss: Blackstar, Gauntlet Incarnate
+Final Boss: Blackstar, Gauntlet Incarnate
 She has Demetrius Johnson’s stature, Kobe Bryant’s mamba mentality (harsh self-criticism and relentless drive for self-improvement), and Messi’s lack of casual social skill. She comes off autistic
 Thin black humanoid with diamond-like limbs and spiked gold mask
 Early face concept art:
@@ -3702,118 +3634,49 @@ Story role: Secondary antagonist
 Character Passion and Growth
 Each character should have a unique starting and end point in their strength journey, and have their own level or type of passion for fighting
 Cotu
-Straight line from 0 to top
-Loves fighting and the struggle. Even if he doesn’t improve, he’s having fun
+Exponential rise from 0 to top, jump in power after defeating X for the first time
+Loves fighting and appreciates adversity (inspired by Alexander Volkanovski), but a deeper, darker part of her hungers for power and eventually pursues the Singularity
 The Gauntlet (excluding Blackstar)
-No growth whatsoever; level depends on individual
-Jab Crab
-Stuck at the bottom, but rises a bit to have potential for Gauntlet Gym 2
-Enjoys fighting; wants to be the best he can be
-Mite Queen
-Happily near the bottom
-Fights as a hobby; sees improvement as a hassle
+Constantly learning, but not getting physically stronger
+Loves other Gauntlet variations like family and wants to give every other member their knowledge, with a few exceptions (traitors). Shares this sentiment with other gods and shares knowledge openly. Older variations share purely out of innate kindness, newer variations keep the culture alive so that they also receive knowledge from other gods (they know cooperation is optimal)
 Blackstar
 Stuck at the top
-Sad and desperate to improve
+Enjoys fighting a lot, but feels immense pressure from the Gauntlet to be perfect and thus feels immense guilt for every mistake she makes. She loves them, so she wants to do her best for them, but it takes a suffocating toll on her mental well-being. Also remembers the traumatizing guilt of all of her ancestors’ failures
+Jab Crab
+Pretty good for a beginner, with potential for some growth (via realm control), but not a lot
+Enjoys fighting casually but isn’t willing to put in the work to become great. He won’t say this to others explicitly, but he’s uncomfortable with the idea of suffering to improve, and he dislikes injuring others unnecessarily (in contrast to the fact that you typically need to kill your opponent in this sport). He feels some guilt about these inhibitions since he’s supposed to be a tough crustacean, and feels pressured by/guilty for letting down the people who believe in him (e.g. Blazarang and Long Arms)
 X
-Starts just outside the top contenders, ends as a top contender through skill/body upgrade (and by boosting resume with gala wins)
-Angry to improve
+Starts at the top, falls just outside the top contenders when they begin to improve and he begins to struggle, ends as a top contender through skill/body upgrade (and by boosting resume with gala wins)
+Seeks glory (because he wants to be a shining star). Helps others just so that they’re more impressive wins when he beats them…at first. After helping Blazarang (and maybe others) and getting to know them, he slowly begins to want them to succeed too. In the end, he doesn’t mind Blazarang beating him in the tournament, leaving Blazarang and Blackstar as the only obsessed lunatics at the top of the sport
+Conversation idea: Blaze and Tempered X talk while X is dying
+Blaze: “Sorry. I guess you didn’t get your glory.”
+X: “No. I did get my glory. And so did you. You fought brilliantly. I couldn’t imagine a more beautiful fight, even in my dreams. Blaze, you are…my…champion.”
+Mite Queen (not sure if I’ll keep her, but she does add a fun new dimension to the character motivations)
+Happily at the bottom
+Fights as a hobby; sees improvement as a hassle
 Triplets
 Rises from middle to almost elite
 No name wants to improve because wants to become elite (i.e. enter the gala), but he also feels insecure about holding his brothers back since he can’t use magic or portals. Greg wants to improve for fun, but mostly so no name can achieve his dream of winning. Pilot wants to be supportive of his brothers even though he’s scared of competition. Pilot used to be the most competitive out of the 3 during the tournament because he felt insecure about his inability to move, but after realizing that his anger was ruining his relationships with his brothers, he dialed it back and became kind. He now fears going back to his old self
 Grow-a-Gator
 Explosive rise from 0 to elite
-Excited to improve
+Just wants to eat everything
 Clarity
 No change in power
-Completely apathetic to improvement
+Mindless
 Future Blade
 Stuck at elite
-Works hard to improve, but doesn’t care that much since he expects not to succeed anyway
+Works hard to improve, but doesn’t care that much since he expects not to succeed anyway OR cares a lot and is deeply frustrated and insecure about the fact that he can’t push past his physical limits. He takes out this frustration on others to variable (or undecided) degrees
 Candy Cat
 Elite, potentially near the top
-Apathetic to improvement
+Just wants to eat sugar
 Neuro
-Starts (considered to be) elite, ends near the top. Didn’t improve in skill, but in reputation by boosting their resume with gala wins
-OR starts near the top, ends near the bottom due to returning to a Brain neuron
-Calmly determined to improve
+Starts near the top, ends near the bottom due to returning to a Brain neuron
+Desperate to improve because this might be their only chance at pursuing their passion and they’re afraid of becoming a neuron forever
 What’s missing?
 Stuck in the middle, aka Gauntlet Gym 2 (Flying Whale/Mortal Warrior? Math Boss? Ball of Tentacles? Simone Says?)
 More instances of rising from middle to elite/top (Paramecium? Slicer? Cactus and Bird? Right now it’s just the Triplets)
-Decrease in power (Neuro?)
+Decrease in power
 TO DO: visual representation of start and end points here
-
-Idea: Introduce builds like in Elden Ring to increase replayability
-People can spec into stats to boost certain parts of Cotu (e.g. health, rang damage/range/speed, projectile count, cooldown shortening, movement, etc.)
-
-Story Progression Arcs/Episodes (uses Plot Idea 3C)
-Cotu goes on a journey and encounters progressively more antagonistic antagonists
-Destination is a gala for top competitors. Gala is like a pantheon from Hollow Knight where you fight several bosses in a row
-Player only has a limited number of fight attempts across the entire journey before the gala begins. As the player completes subsequent runs, they’ll have more and more attempts that they can use to practice against later bosses
-Certain gods (e.g. mites) force the player to defeat them to escape their realms. Surviving their encounters for a certain length of time grants experience that you can use to unlock skills, but doesn’t progress the journey past them
-Progressing through the journey quickly (i.e. beating bosses with less attempts) will allow Cotu to catch up to other gods making their way through the gyms. The player may encounter gods they didn’t encounter in previous runs due to taking too long
-Leftover attempts can be used to practice with gods at the gala before the gala begins, but in practice fights, gods won’t go all out
-Tempered X won’t use his supermoves or enter his final tryhard phase
-Blackstar won’t use her ultimate form
-Idea: Jester refuses to train with you, but maybe she harasses/teases you in the hub room instead
-Note: stabilizers work like Pulse Cells from Lies of P; you’re given a set number of them whenever you respawn/rest (in this case, maybe when you return to your realm), you can upgrade how many stabilizers you spawn with, and you can regain stabilizers mid fight somehow
-This also makes Cotu more unique as a god; he trades maximum HP in exchange for the ability to stabilize after being destabilized
-Idea: the Gauntlet caps the number of fighters allowed to join the gyms since there are only a limited number of realm rooms (rooms that can accurately simulate the average of the gods’ realms) in each gym, so they test the fighters before granting them access to the next gym
-Player can save at a checkpoint with a limited number of slots
-Idea: player only gains the ability to save after completing a run (failing to reach the gala in time, failing the gala, or winning the gala)
-Steps for the journey:
-The Return
-Cotu warms up by fighting gauntlet var 1
-Cotu can fight any Gauntlet Gym 1 boss afterward, including:
-Gauntlet Variant 1
-Jab Crab
-Mite Queen
-Cotu fights X, who’s peeved that he had to wait for Cotu instead of heading to Gauntlet Central early. He’s also impatient to see Cotu get back to his peak power. He’s also covertly happy to see Cotu again
-Mite Realm (optional)
-Cotu can visit the Mite Queen’s realm after fighting her
-On arrival, Cotu is ensnared in the realm’s webs and must fight his way out by destroying the source and saving the trapped babysitter
-Gauntlet Gym 2
-Cotu arrives at Gauntlet Gym 2, which is when the player sees a cutscene of Grow-a-Gator obliterating everyone at Gauntlet Gym 1
-Cotu can fight:
-Elite Gunner + Sentinel
-Triplets (only if Cotu made it to Gauntlet Gym 2 fast enough)
-Pilot can’t summon random bullshit
-Greg has no magic
-Grow-a-Gator (only if Cotu stays long enough for Grow-a-Gator to arrive)
-Paramecium?
-Flying Whale/Mortal Warrior?
-Cactus and Bird?
-Simone Says?
-Math God?
-If Cotu defeats Gator, they become friends and travel together
-Alternate Option to Gauntlet Gym 2: The Void
-Instead of going through Gauntlet Gym 2, Cotu can cut through the Great Void. The player is made aware that going through the void is risky since there’s no way to communicate with the rest of the universe, but it saves a ton of time on the way to the gala
-In real life, the universe is actually built like a web, with strands of light and matter and vast voids between the strands
-Cotu not having time to spare explains why Cotu’s overpowered friends don’t help him along the journey; they’re already at the gala and are busy practicing or on the way to the gala ahead of him. Also Cotu needs the experience fighting people to get strong again
-Cotu unexpectedly encounters Clarity’s realm. The player must defeat Clarity or the journey ends here
-Gauntlet Central
-Cotu arrives at Gauntlet Central
-Cotu can fight:
-Future Blade, Flora’s friend and coach
-Candy Cat, which requires going deep into the basement
-Elite Triplets
-Pilot can summon random bullshit
-Greg can use magic
-Grow-a-Gator (if not already fought)
-Flora, FB’s friend and star student (?)
-Sean Strickland god, who beefs with FB and trains Jab Crab (?)
-Potentially a Gauntlet Gym 2 god who improved in some way (e.g. Paramecium?)
-The Gala
-Player can use their remaining attempts to practice fighting gala gods before initiating the gala like the Radahn festival, but the player only gets that one attempt at the gala
-Idea: there’s a giant tower in the middle of Gauntlet Central. The gala takes place at its top
-Cotu fights several bosses in a row:
-Fire Dancer (?) (low priority for development)
-Neuro
-Tempered X
-Turbo Jester (?)
-Blackstar
-Post-Gala
-Player can fight Microwave, the who believes it’s far stronger than everyone in the gala and wants to test its experimental military
 
 Boss Selection Menu Idea (Plot Idea 4)
 Instead of each gym being a hub area where you can talk to the bosses before fighting them, it’s just a basic scrolling menu like world selection in Angry Birds. It’s as minimalist as possible
@@ -3822,8 +3685,7 @@ This would make the dialogue in cutscenes stand out so much more. Without hubs a
 Cutscenes/Boss Intro Dialogue (Plot Idea 4)
 Jab Crab fight intro: simple dialogue (in-game or in a brief cutscene?)
 Cotu: “Ready?”
-JC: “Ready! Don’t hold back, alright?”
-Cotu: “I’d never.”
+JC: “I’m ready! Come at me!”
 X fight intro: cutscene with different camera angles
 Cotu starts off as his usual nonchalant enthusiastic self, then gets shocked and timid when X reveals that he’s using 40% of his power
 X is floating in the sky, staring into the distance. He turns to face Cotu after Cotu arrives
@@ -4662,8 +4524,14 @@ No dodging - relatively minor/moderate setback since Cotu moves so fast he can d
 Could be feature creep since it’s a broken ability that deviates a LOT from the original game. I turned a ground-based hack-n-slash game to a flying one with a completely different gameplay loop. Work on the hoverboard in the future only if necessary
 Icon Shield (blocking? parrying?)
 
-Bosses to Check Out for Inspiration
+Inspiration Resources
 
+
+Game Dev YouTube Videos
+Interesting Mechanics vs Depth
+Just because there are a lot of mechanics in a game doesn’t mean the game is deep, it’s just interesting. To make it deep and thoughtful, the mechanics must intersect
+
+Bosses to Check Out
 Arlecchino from Lies of P (idk anything about him)
 Erlang from Black Myth Wukong
 You have to hit him mid-combo, which means you attack and defend simultaneously
@@ -4675,39 +4543,33 @@ Wide arsenal of attacks
 Long fight/huge health pool
 Looks awesome
 
-
-Real Life Fighter Inspiration
-
+Real Life Fighters
 Khabib Nurmagomedov
 Stoic, honorable man who lives by a strict moral code (Islam)
 Learned everything from his father, whom he honors greatly. He quit fighting when his father died at the request of his mother
 Now coaches his close childhood friend Islam Makhachev, the greatest MMA fighter of all time
-
 Dustin Poirier
-Good man who trash talks
+Good dude who trash talks
 Has a bad habit of pulling up his shorts during fights
 Doesn’t know what exactly to do with his life now that he’s retired
 Always wants to stay connected to fighting in some way because it’s given him so much in life: he learned about himself, he met new people, he did things he never would have done before (e.g. charity, being a host on live TV, going on podcasts, meeting celebrities, starring in commercials, talking to grandmas and soccer moms, etc.)
-
 Conor McGregor
 Arrogant, disrespectful loudmouth with a ton of fans, charisma, and money
 Crazy and impulsive; attacked a bus when beefing with Khabib
 Turned to drinking after leaving fighting
-
 Joshua Van
-Chill, nice dude who likes to show off his wealth and prestige
-Attacks quickly and precisely and is hype to watch
+Chill, charismatic dude who likes to show off his wealth and prestige
+Attacks quickly and precisely and is hype to watch, but tends to soak up damage in order to land hits
 
 Georges St-Pierre
+Polite (Canadian)
 Filled with fear; he couldn’t sleep before his fights because he was so scared and nervous
 Khabib always slept before his fights
 Realized later on that nobody cares whether he wins or loses, so neither should he
 One of the greatest fighters in history
-
 Mike Tyson
 Struggles with conflicting feelings of remorse and hatred; he uses darkness to destroy his opponents, but feels guilty for the damage he causes
 Was bullied when he was younger, which motivated him to fight to take revenge on his bullies
-
 Islam Makhachev
 The greatest fighter of all time, coached by someone projected to be the greatest of all time before he quit early (Khabib)
 Humble; owes his success to Khabib. He says that having Khabib in his corner is like having a cheat code
@@ -4716,7 +4578,6 @@ Funny and self-deprecating; doesn’t take himself or the sport seriously
 (In the cage after winning a fight) “I wanna fight with Brock Lesnar!” (Brock is a huge former WWE wrestler way outside Islam’s weight class)
 “Me vs Ian Garry is like Khabib vs Conor from Alibaba” (because both pairs are Dagestan vs Ireland, but Khabib vs Conor was a worldwide phenomenon)
 Note that Islam is being humble here. Yes, neither he nor Ian Garry have the stardom that Khabib and Conor had, but if Islam wins this fight (this is being written Jul 3 2026), he would break the record for longest win streak in UFC history (current record is 16 wins) and defeat Ian Garry, an elite opponent with a 17-1 record and who recently defeated former champion Belal Muhammad
-
 Sean Strickland
 Real life GTA character
 Loud tough guy who suffers from toxic masculinity pressure due to abuse from his father that he still hasn’t moved on from
@@ -4728,21 +4589,17 @@ Slowly marches forward to deal pressure
 Iconic quotes:
 “Here’s the thing you guys,” or “Here’s the thing about ___ you guys,”
 “___ is a fucking pussy”
-
 Khamzat Chimaev
 Violent gremlin who fights dirty and constantly shoots takedowns. Hunts for complete dominance/submissions
 Completely unhinged, making him unintentionally hilarious
 “SMASH EVERYBODY! KILL EVERYBODY!”
 Has an awesome theme song: Laser Dance from Ocean’s Twelve
-
 Merab Dvalishvili
-Happy goblin with insane energy, positivity, and fun
+Happy extroverted goblin with insane energy, positivity, and fun
 Once drove a couch down the streets of Las Vegas
-
 Petr Yan
 Calm, patient, highly technical mastermind. A machine
 Starts fights slowly, downloads his opponent, then capitalizes on their weaknesses to dominate the later rounds
-
 
 Every Problem in the UFC Solved by Blazarang’s Universe
 Risk of death and disability
@@ -4757,7 +4614,7 @@ Champions refusing to fight to keep the belt (e.g. Khamzat Chimaev, Jon Jones)
 Fighters ducking opponents (e.g. Jon Jones ducking prime Stipe Miocic, Francis Ngannou, and Tom Aspinall)
 Cheating (e.g. Ciryl Gane’s constant eyepokes not being called out by refs)
 Weight cutting
-Referee mistakes (e.g. early/late stoppages)
+Referee mistakes (e.g. early/late stoppages, standing up fighters in an active grappling exchange)
 Strict rules (e.g. no knees to the heads of grounded opponents)
 Fighters pulling out due to pay disputes (e.g. Paulo Costa)
 Fighters are often evil because it takes either a strong mental will or an evil heart to do combat sports (e.g. Jon Jones, Conor McGregor, Rousimar Palhares, Anthony Smith, Jorge Masvidal, Rampage Jackson, Chael Sonnen, Sean Strickland, etc.)
